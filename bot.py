@@ -208,7 +208,7 @@ def cb_handler(c):
             day=tmp.replace("GAME_CARROM_","",1)
         elif tmp.startswith("GAME_8BALL_"):
             game="GAME_8BALL"
-            day=tmp.replace("GAME_8BALL_","",1)
+            day=tmp.replace("GAMpending_add[uid]=(game,day)E_8BALL_","",1)
         else:
             _,game,day=data.split("_")
         pending_add[uid]=(game,day)
@@ -292,12 +292,26 @@ def buy15(m): bot.send_message(m.chat.id,"🎁 15 Days - Select Game",reply_mark
 @bot.message_handler(func=lambda m: m.text and "Buy 30 Days" in m.text)
 def buy30(m): bot.send_message(m.chat.id,"🎁 30 Days - Select Game",reply_markup=buy_game_kb("30D"))
 @bot.message_handler(func=lambda m: m.text and "Add Funds" in m.text)
+@bot.message_handler(func=lambda m: m.text and "Add Funds" in m.text)
 def add_funds_cmd(m):
-    uid=str(m.from_user.id); bal=user_balance.get(uid,0)
-    kb=types.InlineKeyboardMarkup(row_width=1)
-    kb.add(types.InlineKeyboardButton("📞 Contact Admin", url="https://wa.me/916296272384"))
-    kb.add(types.InlineKeyboardButton("📢 Join Channel", url="https://t.me/gamingkoushikyt"))
-    bot.send_message(m.chat.id,f"💳 Add Funds\nID: {uid}\nBal: Rs.{bal}\nPay screenshot pathao",reply_markup=kb)
+    uid = str(m.from_user.id)
+    bal = user_balance.get(uid, 0)
+
+    try:
+        with open("phonepe_qr.jpg", "rb") as qr:
+            bot.send_photo(
+                m.chat.id,
+                qr,
+                caption=(
+                    "💳 PHONEPE PAYMENT\n\n"
+                    f"🆔 Your ID: {uid}\n"
+                    f"💰 Balance: Rs.{bal}\n\n"
+                    "📲 Scan QR Code to Pay.\n"
+                    "📸 Send payment screenshot to Admin."
+                )
+            )
+    except FileNotFoundError:
+        bot.send_message(m.chat.id, "QR Code file not found!")
 @bot.message_handler(func=lambda m: str(m.from_user.id) in pending_admin)
 def pending_admin_handler(m):
     uid=str(m.from_user.id); task=pending_admin.get(uid); txt=m.text or ""
