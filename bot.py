@@ -297,7 +297,7 @@ def buy30(m): bot.send_message(m.chat.id,"🎁 30 Days - Select Game",reply_mark
 @bot.message_handler(func=lambda m: m.text and "Add Funds" in m.text)
 def add_funds_cmd(m):
     uid=str(m.from_user.id); pending_funds[uid]="amount"
-    bot.send_message(m.chat.id, "💰 Add Funds\n\nKoto taka add korbe? Amount likho (jemon: 100)")
+    bot.send_message(m.chat.id, "💰 Add Funds\n\nKitna rupees add karoge? Amount likho (jaise: 100)", reply_markup=telebot.types.ReplyKeyboardRemove())
 @bot.message_handler(func=lambda m: str(m.from_user.id) in pending_funds and pending_funds[str(m.from_user.id)]=="amount")
 def funds_amount_handler(m):
     uid=str(m.from_user.id)
