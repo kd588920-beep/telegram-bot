@@ -292,7 +292,6 @@ def buy15(m): bot.send_message(m.chat.id,"🎁 15 Days - Select Game",reply_mark
 @bot.message_handler(func=lambda m: m.text and "Buy 30 Days" in m.text)
 def buy30(m): bot.send_message(m.chat.id,"🎁 30 Days - Select Game",reply_markup=buy_game_kb("30D"))
 @bot.message_handler(func=lambda m: m.text and "Add Funds" in m.text)
-@bot.message_handler(func=lambda m: m.text and "Add Funds" in m.text)
 def add_funds_cmd(m):
     uid = str(m.from_user.id)
     bal = user_balance.get(uid, 0)
