@@ -374,7 +374,7 @@ def back_main(m):
 @bot.callback_query_handler(func=lambda call: True)
 def cb_handler(call):
     try:
-            d=call.data
+         d=call.data
         if d.startswith("pay_ok:"):
             _,uid,amt=d.split(":"); amt=int(amt)
               user_balance[uid]=user_balance.get(uid,0)+amt; save_data()
