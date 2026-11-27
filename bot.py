@@ -297,7 +297,7 @@ def add_funds_cmd(m):
     bal = user_balance.get(uid, 0)
 
     try:
-        with open("phonepe_qr.jpg", "rb") as qr:
+        with open("IMG_20261127_191441.jpg", "rb") as qr:
             bot.send_photo(
                 m.chat.id,
                 qr,
