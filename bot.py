@@ -374,18 +374,18 @@ def back_main(m):
 @bot.callback_query_handler(func=lambda call: True)
 def cb_handler(call):
     try:
-        d=call.data
+                d=call.data
         if d.startswith("pay_ok:"):
-         _,uid,amt=d.split(":"); amt=int(amt)
-         user_balance[uid]=user_balance.get(uid,0)+amt; save_data()
-         bot.answer_callback_query(call.id,"Approved")
-         bot.edit_message_text(f"APPROVED User: {uid} Amount: {amt} Rs add ho gaya hai.",call.message.chat.id,call.message.message_id)
-         bot.send_message(int(uid),f"Payment Approved! {amt} Rs tumhare balance me add ho gaya hai.")
-    elif d.startswith("pay_no:"):
-        _,uid=d.split(":")
-        bot.answer_callback_query(call.id,"Rejected")
-        bot.edit_message_text(f"REJECTED User: {uid} - {d}",call.message.chat.id,call.message.message_id)
-        bot.send_message(int(uid),f"Payment Rejected! Admin se contact karo.")
+            _,uid,amt=d.split(":"); amt=int(amt)
+            user_balance[uid]=user_balance.get(uid,0)+amt; save_data()
+            bot.answer_callback_query(call.id,"Approved")
+            bot.edit_message_text(f"APPROVED User: {uid} Amount: {amt} Rs add ho gaya hai",call.message.chat.id,call.message.message_id)
+            bot.send_message(int(uid),f"Payment Approved! {amt} Rs tumhare balance me add ho gaya")
+        elif d.startswith("pay_no:"):
+            _,uid=d.split(":")
+            bot.answer_callback_query(call.id,"Rejected")
+            bot.edit_message_text(f"REJECTED User: {uid} - {d}",call.message.chat.id,call.message.message_id)
+            bot.send_message(int(uid),f"Payment Rejected! Admin se contact karo.")
     except Exception as e: bot.send_message(call.message.chat.id,f"Error: {e}")
 def run_flask(): app.run(host="0.0.0.0",port=10000)
 threading.Thread(target=run_flask,daemon=True).start()
