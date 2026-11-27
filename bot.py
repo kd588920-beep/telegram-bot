@@ -367,7 +367,22 @@ def back_main(m):
     for d in [pending_add,pending_admin,pending_buy]:
         if uid in d: del d[uid]
     bot.send_message(m.chat.id,welcome_text(m.from_user.id),reply_markup=main_kb())
-
+@bot.callback_query_handler(func=lambda call: True)
+def cb_handler(call):
+    try:
+        d=call.data
+        if d.startswith("pay_ok:"):
+            _,uid,amt=d.split(":"); amt=int(amt)
+            user_balance[uid]=user_balance.get(uid,0)+amt; save_data()
+            bot.answer_callback_query(call.id,"Approved")
+            bot.edit_message_text(f"APPROVED User: {uid} Amount: {amt} Rs add hoye geche.",call.message.chat.id,call.message.message_id)
+            bot.send_message(int(uid),f"Payment Approved! {amt} Rs tomar balance e add hoye geche.")
+        elif d.startswith("pay_no:"):
+            _,uid,amt=d.split(":")
+            bot.answer_callback_query(call.id,"Rejected")
+            bot.edit_message_text(f"REJECTED User: {uid} Amount: {amt}",call.message.chat.id,call.message.message_id)
+            bot.send_message(int(uid),f"Payment Reject hoyeche. Admin ke contact koro.")
+    except Exception as e: bot.send_message(call.message.chat.id,f"Error: {e}")
 def run_flask(): app.run(host="0.0.0.0",port=10000)
 threading.Thread(target=run_flask,daemon=True).start()
 bot.infinity_polling()
