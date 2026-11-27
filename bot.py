@@ -2,6 +2,8 @@ import os, json, threading
 from flask import Flask
 import telebot
 from telebot import types
+import io, requests
+from PIL import Image, ImageDraw
 
 BOT_TOKEN = os.environ.get("BOT_TOKEN")
 ADMIN_ID = 7189081595
