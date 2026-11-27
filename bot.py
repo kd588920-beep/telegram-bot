@@ -374,10 +374,10 @@ def back_main(m):
 @bot.callback_query_handler(func=lambda call: True)
 def cb_handler(call):
     try:
-                d=call.data
+            d=call.data
         if d.startswith("pay_ok:"):
             _,uid,amt=d.split(":"); amt=int(amt)
-            user_balance[uid]=user_balance.get(uid,0)+amt; save_data()
+              user_balance[uid]=user_balance.get(uid,0)+amt; save_data()
             bot.answer_callback_query(call.id,"Approved")
             bot.edit_message_text(f"APPROVED User: {uid} Amount: {amt} Rs add ho gaya hai",call.message.chat.id,call.message.message_id)
             bot.send_message(int(uid),f"Payment Approved! {amt} Rs tumhare balance me add ho gaya")
