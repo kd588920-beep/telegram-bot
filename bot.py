@@ -375,7 +375,7 @@ def back_main(m):
 def cb_handler(call):
     try:
         d=call.data
-            if d.startswith("pay_ok:"):
+        if d.startswith("pay_ok:"):
         _,uid,amt=d.split(":"); amt=int(amt)
         user_balance[uid]=user_balance.get(uid,0)+amt; save_data()
         bot.answer_callback_query(call.id,"Approved")
