@@ -306,7 +306,7 @@ def funds_amount_handler(m):
     if amt<10: bot.send_message(m.chat.id, "❌ Minimum 10 taka."); return
     pending_funds[uid]=amt; pending_utr[uid]=amt
     upi_link=f"upi://pay?pa={UPI_ID}&pn={UPI_NAME}&am={amt}&cu=INR"
-        qr_url=f"https://api.qrserver.com/v1/create-qr-code/?size=300x300&data={upi_link}"
+     qr_url=f"https://api.qrserver.com/v1/create-qr-code/?size=300x300&data={upi_link}"
     bot.send_photo(m.chat.id, qr_url, caption=f"💳 {amt} Taka Pay Koro\n\nUPI ID: {UPI_ID}\nName: {UPI_NAME}\n\n1. PhonePe / GPay diye QR scan kore {amt} taka pathao\n2. Payment er por UTR / Transaction ID (12 digit) ta ekhane pathao")
 @bot.message_handler(func=lambda m: str(m.from_user.id) in pending_utr and isinstance(pending_utr[str(m.from_user.id)], int))
 def funds_utr_handler(m):
