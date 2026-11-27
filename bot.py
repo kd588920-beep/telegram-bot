@@ -5,11 +5,14 @@ from telebot import types
 
 BOT_TOKEN = os.environ.get("BOT_TOKEN")
 ADMIN_ID = 7189081595
+UPI_ID = "6296272384-2@axl"
+UPI_NAME = "KOUSHIK"
 
 stock_carrom = {"1D":[],"3D":[],"7D":[],"15D":[],"30D":[]}
 stock_8ball = {"1D":[],"3D":[],"7D":[],"15D":[],"30D":[]}
 user_balance = {}; user_country = {}; user_plan = {}
 pending_add = {}; pending_admin = {}; pending_buy = {}
+pending_funds = {}; pending_utr = {}; used_utrs = set()
 price = {"1D":60,"3D":130,"7D":180,"15D":350,"30D":570}
 vip_price = {"1D":40,"3D":80,"7D":110,"15D":210,"30D":320}
 vip_mode_users = set()
@@ -293,24 +296,27 @@ def buy15(m): bot.send_message(m.chat.id,"🎁 15 Days - Select Game",reply_mark
 def buy30(m): bot.send_message(m.chat.id,"🎁 30 Days - Select Game",reply_markup=buy_game_kb("30D"))
 @bot.message_handler(func=lambda m: m.text and "Add Funds" in m.text)
 def add_funds_cmd(m):
-    uid = str(m.from_user.id)
-    bal = user_balance.get(uid, 0)
-
-    try:
-        with open("IMG_20261127_191441.jpg", "rb") as qr:
-            bot.send_photo(
-                m.chat.id,
-                qr,
-                caption=(
-                    "💳 PHONEPE PAYMENT\n\n"
-                    f"🆔 Your ID: {uid}\n"
-                    f"💰 Balance: Rs.{bal}\n\n"
-                    "📲 Scan QR Code to Pay.\n"
-                    "📸 Send payment screenshot to Admin."
-                )
-            )
-    except FileNotFoundError:
-        bot.send_message(m.chat.id, "QR Code file not found!")
+    uid=str(m.from_user.id); pending_funds[uid]="amount"
+    bot.send_message(m.chat.id, "💰 Add Funds\n\nKoto taka add korbe? Amount likho (jemon: 100)")
+@bot.message_handler(func=lambda m: str(m.from_user.id) in pending_funds and pending_funds[str(m.from_user.id)]=="amount")
+def funds_amount_handler(m):
+    uid=str(m.from_user.id)
+    try: amt=int(m.text.strip())
+    except: bot.send_message(m.chat.id, "❌ Sudhu number dao, jemon: 100"); return
+    if amt<10: bot.send_message(m.chat.id, "❌ Minimum 10 taka."); return
+    pending_funds[uid]=amt; pending_utr[uid]=amt
+    upi_link=f"upi://pay?pa={UPI_ID}&pn={UPI_NAME}&am={amt}&cu=INR"
+    bot.send_message(m.chat.id, f"💳 {amt} Taka Pay Koro\n\nUPI ID: `{UPI_ID}`\nName: {UPI_NAME}\n\n1. PhonePe / GPay diye ei UPI te {amt} taka pathao\n2. Payment er por UTR / Transaction ID (12 digit) ta ekhane pathao\n\nPay Link: {upi_link}")
+@bot.message_handler(func=lambda m: str(m.from_user.id) in pending_utr and isinstance(pending_utr[str(m.from_user.id)], int))
+def funds_utr_handler(m):
+    uid=str(m.from_user.id); amt=pending_utr[uid]; utr=m.text.strip()
+    if len(utr)<10: bot.send_message(m.chat.id, "❌ Sothik UTR dao (12 digit)."); return
+    if utr in used_utrs: bot.send_message(m.chat.id, "❌ Ei UTR age use hoyeche!"); return
+    used_utrs.add(utr); save_data()
+    del pending_funds[uid]; del pending_utr[uid]
+    mk=types.InlineKeyboardMarkup(); mk.add(types.InlineKeyboardButton("✅ Approve", callback_data=f"pay_ok:{uid}:{amt}"), types.InlineKeyboardButton("❌ Reject", callback_data=f"pay_no:{uid}:{amt}"))
+    bot.send_message(ADMIN_ID, f"💰 NEW PAYMENT REQUEST\n\nUser: {uid}\nAmount: {amt} Rs\nUTR: `{utr}`\n\nApprove korbo?", reply_markup=mk)
+    bot.send_message(m.chat.id, f"⏳ Request pathano hoyeche!\nAmount: {amt} Rs\nUTR: {utr}\nAdmin approve korlei balance add hobe.")
 @bot.message_handler(func=lambda m: str(m.from_user.id) in pending_admin)
 def pending_admin_handler(m):
     uid=str(m.from_user.id); task=pending_admin.get(uid); txt=m.text or ""
