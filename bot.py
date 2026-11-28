@@ -391,34 +391,21 @@ async def cb_handler(call):
         await call.answer("Server error. Pore abar try koro.", show_alert=True)
 def run_flask(): app.run(host="0.0.0.0",port=10000)
 threading.Thread(target=run_flask,daemon=True).start()
-import qrcode
-import io
-
 UPI_ID = "6296272384-2@axl"
-UPI_NAME = "Jio Payments Bank"
+PAYEE_NAME = "Jio Payments Bank"
 
 @bot.callback_query_handler(func=lambda call: call.data == "add_funds")
-def add_funds_callback(call):
-    bot.send_message(call.message.chat.id, "Koto taka add korte chao? Sudhu number likho, jemon: 60")
+async def add_funds_callback(call):
+    await call.answer()
+    await bot.send_message(call.message.chat.id, "Kitna paisa add karna hai? Sirf number likho, jaise: 60")
     bot.register_next_step_handler(call.message, send_qr_for_amount)
 
-def send_qr_for_amount(message):
+async def send_qr_for_amount(message):
     try:
         amount = int(message.text.strip())
     except:
-        bot.send_message(message.chat.id, "Sudhu number likho, jemon: 60")
-        bot.register_next_step_handler(message, send_qr_for_amount)
+        await bot.send_message(message.chat.id, "Sirf number likho, jaise: 60")
         return
-
-    upi_link = f"upi://pay?pa={UPI_ID}&pn={UPI_NAME}&am={amount}&cu=INR&tn=Add Funds"
-    qr = qrcode.make(upi_link)
-    bio = io.BytesIO()
-    qr.save(bio, format="PNG")
-    bio.seek(0)
-
-    bot.send_photo(
-        message.chat.id,
-        bio,
-        caption=f"✅ {amount} takar QR chole eseche.\n\nEi QR ta scan kore payment koro.\nPayment hoye gele screenshot ta ekhane pathiye dao."
-    )
+    with open("qr.jpg", "rb") as photo:
+        await bot.send_photo(message.chat.id, photo, caption=f"✅ {amount} rupaye ke liye is QR ko scan karo.\n\nPayment ho jaye to screenshot bhejo.")
 bot.infinity_polling()
