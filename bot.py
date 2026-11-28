@@ -347,5 +347,5 @@ def pending_admin_handler(m):
                     if "BALL" in t or "8" in t: stock_8ball[d]=[]; save_data(); bot.send_message(m.chat.id,f"8BALL {d} Cleared")
         del pending_admin[uid]
     except Exception as e: bot.send_me
-        print("Bot started")
+print("Bot started")
 bot.infinity_polling()
