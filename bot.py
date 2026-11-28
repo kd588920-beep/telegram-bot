@@ -213,7 +213,7 @@ def cb_handler(c):
             day=tmp.replace("GAME_CARROM_","",1)
         elif tmp.startswith("GAME_8BALL_"):
             game="GAME_8BALL"
-            day=tmp.replace("GAME_8BALL_","",1)
+            day=tmp.replace("GAMpending_add[uid]=(game,day)E_8BALL_","",1)
         else:
             _,game,day=data.split("_")
         pending_add[uid]=(game,day)
@@ -346,66 +346,4 @@ def pending_admin_handler(m):
                     if "CARROM" in t: stock_carrom[d]=[]; save_data(); bot.send_message(m.chat.id,f"CARROM {d} Cleared")
                     if "BALL" in t or "8" in t: stock_8ball[d]=[]; save_data(); bot.send_message(m.chat.id,f"8BALL {d} Cleared")
         del pending_admin[uid]
-    except Exception as e: bot.send_message(m.chat.id,f"Error {e}")
-@bot.message_handler(func=lambda m: str(m.from_user.id) in pending_add)
-def pending_handler(m):
-    if m.from_user.id!=ADMIN_ID: return
-    uid=str(m.from_user.id)
-    if uid not in pending_add: return
-    txt=m.text or ""
-    if any(x in txt for x in ["Add Stock","Delete Stock","Make VIP","Reseller","Cancel","Back to Main","Buy","Balance","Add Funds","/start","/admin","Stock","Add Balance","Broadcast","Set Price","Stats"]): return
-    game,day=pending_add[uid]; keys=[k.strip() for k in txt.split("\n") if k.strip()]; added=0
-    for k in keys:
-        if "CARROM" in game: stock_carrom[day].append(k)
-        else: stock_8ball[day].append(k)
-        added+=1
-    save_data(); del pending_add[uid]; bot.send_message(m.chat.id,f"{game} {day} Added {added}")
-@bot.message_handler(func=lambda m: m.text and "Balance" in m.text)
-def bal_cmd(m):
-    uid=str(m.from_user.id); bal=user_balance.get(uid,0)
-    mode="VIP Rs.40" if str(uid) in vip_mode_users else "Normal Rs.60"
-    bot.send_message(m.chat.id,f"💰 Wallet\nBalance: Rs.{bal}\nMode: {mode}",reply_markup=main_kb())
-@bot.message_handler(func=lambda m: m.text and "Back to Main" in m.text)
-def back_main(m):
-    uid=str(m.from_user.id)
-    for d in [pending_add,pending_admin,pending_buy]:
-        if uid in d: del d[uid]
-    bot.send_message(m.chat.id,welcome_text(m.from_user.id),reply_markup=main_kb())
-@bot.callback_query_handler(func=lambda call: True)
-async def cb_handler(call):
-    try:
-        d=call.data
-        if d.startswith("pay_ok:"):
-            try:
-                r = await mark_paid_approve(int(d.split(":")[1]), call.from_user.id)
-                if r != "ok":
-                    await call.answer("Payment verify hoy ni. Kichu pore abar try koro.", show_alert=True)
-                    return
-            except Exception as e:
-                await call.answer("Server error. Pore abar try koro.", show_alert=True)
-                await call.message.answer(f"DEBUG error: {e}")
-                await call.message.answer(f"DEBUG full error:\n{e!r}")
-        else:
-            await call.answer("Payment ta already verify hoye geche.", show_alert=True)
-    except Exception as e:
-        await call.answer("Server error. Pore abar try koro.", show_alert=True)
-def run_flask(): app.run(host="0.0.0.0",port=10000)
-threading.Thread(target=run_flask,daemon=True).start()
-UPI_ID = "6296272384-2@axl"
-PAYEE_NAME = "Jio Payments Bank"
-
-@bot.callback_query_handler(func=lambda call: call.data == "add_funds")
-async def add_funds_callback(call):
-    await call.answer()
-    await bot.send_message(call.message.chat.id, "Kitna paisa add karna hai? Sirf number likho, jaise: 60")
-    bot.register_next_step_handler(call.message, send_qr_for_amount)
-
-async def send_qr_for_amount(message):
-    try:
-        amount = int(message.text.strip())
-    except:
-        await bot.send_message(message.chat.id, "Sirf number likho, jaise: 60")
-        return
-    with open("qr.jpg", "rb") as photo:
-        await bot.send_photo(message.chat.id, photo, caption=f"✅ {amount} rupaye ke liye is QR ko scan karo.\n\nPayment ho jaye to screenshot bhejo.")
-bot.infinity_polling()
+    except Exception as e: bot.send_me
