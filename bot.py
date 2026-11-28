@@ -372,7 +372,7 @@ def back_main(m):
         if uid in d: del d[uid]
     bot.send_message(m.chat.id,welcome_text(m.from_user.id),reply_markup=main_kb())
 @bot.callback_query_handler(func=lambda call: True)
-def cb_handler(call):
+async def cb_handler(call):
     try:
         d=call.data
         if d.startswith("pay_ok:"):
