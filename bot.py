@@ -213,15 +213,15 @@ def cb_handler(c):
             day=tmp.replace("GAME_CARROM_","",1)
         elif tmp.startswith("GAME_8BALL_"):
             game="GAME_8BALL"
-            day=tmp.replace("GAMpending_add[uid]=(game,day)E_8BALL_","",1)
-        else:
-            _,game,day=data.split("_")
-        pending_add[uid]=(game,day)
-        bot.send_message(c.message.chat.id,f"✅ {game} {day} Selected\nNow send IDs")
-        return
+                    day=tmp.replace("GAME_8BALL_","",1)
+    pending_add[uid]=(game,day)
+                    
+    bot.send_message(c.message.chat.id,f"✅ {game} {day} Selected\nNow send IDs")
+    return
+
     if data.startswith("buy_"):
         _,game,day=data.split("_")
-        stock_list=stock_carrom.get(day,[]) if "CARROM" in game else stock_8ball.get(day,[])
+           stock_list=stock_carrom.get(day,[]) if "CARROM" in game else stock_8ball.get(day,[])  
         p,price_type=get_price(c.from_user.id,day)
         if len(stock_list)==0:
             bot.send_message(c.message.chat.id,f"❌ {game} {day} Out of Stock",reply_markup=main_kb())
