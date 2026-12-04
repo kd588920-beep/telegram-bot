@@ -213,7 +213,7 @@ def cb_handler(c):
             day=tmp.replace("GAME_CARROM_","",1)
         elif tmp.startswith("GAME_8BALL_"):
             game="GAME_8BALL"
-                    day=tmp.replace("GAME_8BALL_","",1)
+            day=tmp.replace("GAME_8BALL_","",1)
     pending_add[uid]=(game,day)
                     
     bot.send_message(c.message.chat.id,f"✅ {game} {day} Selected\nNow send IDs")
