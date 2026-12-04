@@ -48,11 +48,11 @@ def handle_add_ids_top(m):
     ids = [x.strip() for x in m.text.split("\n") if x.strip()]
     clean = day.replace("D", "").strip()
     if "CARROM" in game:
-    stock_carrom.setdefault(clean, []).extend(ids)
-    stock_carrom.setdefault(day, []).extend(ids)
-else:
-    stock_8ball.setdefault(clean, []).extend(ids)
-    stock_8ball.setdefault(day, []).extend(ids)
+        stock_carrom.setdefault(clean, []).extend(ids)
+        stock_carrom.setdefault(day, []).extend(ids)
+    else:
+        stock_8ball.setdefault(clean, []).extend(ids)
+        stock_8ball.setdefault(day, []).extend(ids)
     try:
         save_data()
     except:
