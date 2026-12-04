@@ -206,8 +206,6 @@ def cb_handler(c):
         if tmp=="BACK":
             bot.edit_message_text("👇 Select Stock Type:", c.message.chat.id, c.message.message_id, reply_markup=add_stock_inline_kb())
             return
-        game=""
-        day=""
         if tmp.startswith("CARROM_"):
             game="CARROM"
             day=tmp.replace("CARROM_","",1)
