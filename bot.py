@@ -321,7 +321,7 @@ def funds_amount_handler(m):
     qr_img=Image.open(io.BytesIO(requests.get(qr_url).content)).convert("RGB"); new_img=Image.new("RGB",(500,500),"white"); new_img.paste(qr_img,(50,20)); draw=ImageDraw.Draw(new_img); draw.text((150,440),"SCAN TO PAY",fill="black"); bio=io.BytesIO(); bio.name="qr.png"; new_img.save(bio,"PNG"); bio.seek(0)
     bot.send_photo(m.chat.id, bio, caption=f"💳 {amt} Taka Pay Koro\n\nUPI ID: {UPI_ID}\nName: {UPI_NAME}\n\n1. PhonePe / GPay diye QR scan kore {amt} taka pathao\n2. Payment er por UTR / Transaction ID (12 digit) ta ekhane pathao")
 @bot.message_handler(func=lambda m: m.text and m.text.strip() in [str(v) for v in [50,100,200,500,1000]])
-def pending_utr(m):
+def utr_handler(m):
     utr = m.text.strip(); uid = m.chat.id; amt = pending_payment.pop(uid, None)
     if not utr.isdigit() or len(utr) < 10: bot.send_message(uid, "❌ Sahi UTR do (12 digit)."); return
     if utr in used_utrs: bot.send_message(uid, "❌ Ye UTR pehle use ho chuka hai!"); return
