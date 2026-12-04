@@ -285,6 +285,11 @@ def cancel_vip_btn(m):
 @bot.message_handler(func=lambda m: m.text and "Cancel Reseller" in m.text)
 def cancel_res_btn(m):
     if m.from_user.id==ADMIN_ID: pending_admin[str(m.from_user.id)]="cancel_reseller"; bot.send_message(m.chat.id,"Cancel Reseller UserID")
+@bot.message_handler(func=lambda m: m.text and "Balance" in m.text)
+def balance_handler(m):
+    uid=str(m.from_user.id)
+    bal=user_balance.get(uid,0)
+    bot.send_message(m.chat.id,f"💰 Your Balance\n\nWallet: Rs.{bal}\n\nAdd Funds korte Add Funds e tap koro.",reply_markup=main_kb())
 @bot.message_handler(func=lambda m: m.text and "Stock" in m.text)
 def stock_handler(m): bot.send_message(m.chat.id,get_stock_text(),reply_markup=main_kb())
 @bot.message_handler(func=lambda m: m.text and "Stats" in m.text)
