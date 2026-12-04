@@ -317,8 +317,8 @@ def funds_amount_handler(m):
     if amt<10: bot.send_message(m.chat.id, "❌ Minimum 10 taka."); return
     pending_funds[uid]=amt; pending_utr[uid]=amt
     upi_link=f"upi://pay?pa={UPI_ID}&pn={UPI_NAME}&am={amt}&cu=INR"
-    qr_url=f"https://api.qrserver.com/v1/create-qr-code/?size=500x500&margin=120&data={upi_link}"
-    qr_img=Image.open(io.BytesIO(requests.get(qr_url).content)).convert("RGB"); new_img=Image.new("RGB",(500,560),"white"); new_img.paste(qr_img,(50,20)); draw=ImageDraw.Draw(new_img); draw.text((150,440),"SCAN TO PAY",fill="black"); bio=io.BytesIO(); bio.name="qr.png"; new_img.save(bio,"PNG"); bio.seek(0)
+    qr_url=f"https://api.qrserver.com/v1/create-qr-code/?size=400x400&margin=120&data={upi_link}"
+    qr_img=Image.open(io.BytesIO(requests.get(qr_url).content)).convert("RGB"); new_img=Image.new("RGB",(500,500),"white"); new_img.paste(qr_img,(50,20)); draw=ImageDraw.Draw(new_img); draw.text((150,440),"SCAN TO PAY",fill="black"); bio=io.BytesIO(); bio.name="qr.png"; new_img.save(bio,"PNG"); bio.seek(0)
     bot.send_photo(m.chat.id, bio, caption=f"💳 {amt} Taka Pay Koro\n\nUPI ID: {UPI_ID}\nName: {UPI_NAME}\n\n1. PhonePe / GPay diye QR scan kore {amt} taka pathao\n2. Payment er por UTR / Transaction ID (12 digit) ta ekhane pathao")
 @bot.message_handler(func=lambda m: m.text and m.text.strip() in [str(v) for v in [50,100,200,500,1000]])
 def pending_utr(m):
