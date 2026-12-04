@@ -41,9 +41,9 @@ def load_data():
 
 load_data()
 bot = telebot.TeleBot(BOT_TOKEN)
-@bot.message_handler(func=lambda m: m.from_user.id in pending_add)
+@bot.message_handler(func=lambda m: (m.from_user.id in pending_add) or (m.chat.id in pending_add))
 def handle_add_ids_top(m):
-    uid = m.from_user.id
+    uid = m.from_user.id if m.from_user.id in pending_add else m.chat.id
     game, day = pending_add.pop(uid)
     ids = [x.strip() for x in m.text.split("\n") if x.strip()]
     clean = day.replace("D", "").strip()
