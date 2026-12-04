@@ -319,7 +319,7 @@ def funds_amount_handler(m):
     upi_link=f"upi://pay?pa={UPI_ID}&pn={UPI_NAME}&am={amt}&cu=INR"
     qr_url=f"https://api.qrserver.com/v1/create-qr-code/?size=400x400&margin=120&data={upi_link}"
     qr_img=Image.open(io.BytesIO(requests.get(qr_url).content)).convert("RGB"); new_img=Image.new("RGB",(500,500),"white"); new_img.paste(qr_img,(50,20)); draw=ImageDraw.Draw(new_img); draw.text((150,440),"SCAN TO PAY",fill="black"); bio=io.BytesIO(); bio.name="qr.png"; new_img.save(bio,"PNG"); bio.seek(0)
-    bot.send_photo(m.chat.id, bio, caption=f"💳 {amt} Taka Pay Koro\n\nUPI ID: {UPI_ID}\nName: {UPI_NAME}\n\n1. PhonePe / GPay diye QR scan kore {amt} taka pathao\n2. Payment er por UTR / Transaction ID (12 digit) ta ekhane pathao")
+    bot.send_photo(m.chat.id, bio, caption=f"💳 {amt} Rupees Pay Kro\n\nUPI ID: {UPI_ID}\nName: {UPI_NAME}\n\n1. PhonePe / GPay se QR scan karke {amt} rupees bhejo\n2. Payment ke baad UTR / Transaction ID (12 digit) yahan bhejo")
 @bot.message_handler(func=lambda m: m.text and m.text.strip() in [str(v) for v in [50,100,200,500,1000]])
 def utr_handler(m):
     utr = m.text.strip(); uid = m.chat.id; amt = pending_payment.pop(uid, None)
