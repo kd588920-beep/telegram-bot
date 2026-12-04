@@ -179,7 +179,7 @@ def admin_cmd(m):
         user_plan[str(m.from_user.id)]="BOSS"; save_data()
         bot.send_message(m.chat.id,"👑 BOSS FULL ADMIN PANEL",reply_markup=admin_kb())
 
-@bot.callback_query_handler(func=lambda c: True)
+@bot.callback_query_handler(func=lambda c: not c.data.startswith("pay_"))
 def cb_handler(c):
     uid=str(c.from_user.id); data=c.data
     if data.startswith("country_"):
