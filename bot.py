@@ -319,17 +319,21 @@ def funds_amount_handler(m):
     upi_link=f"upi://pay?pa={UPI_ID}&pn={UPI_NAME}&am={amt}&cu=INR"
     qr_url=f"https://api.qrserver.com/v1/create-qr-code/?size=400x400&margin=120&data={upi_link}"
     qr_img=Image.open(io.BytesIO(requests.get(qr_url).content)).convert("RGB"); new_img=Image.new("RGB",(500,500),"white"); new_img.paste(qr_img,(50,20)); draw=ImageDraw.Draw(new_img); draw.text((150,440),"SCAN TO PAY",fill="black"); bio=io.BytesIO(); bio.name="qr.png"; new_img.save(bio,"PNG"); bio.seek(0)
-    bot.send_photo(m.chat.id, bio, caption=f"💳 {amt} Rupees Pay Kro\n\nUPI ID: {UPI_ID}\nName: {UPI_NAME}\n\n1. PhonePe / GPay se QR scan karke {amt} rupees bhejo\n2. Payment ke baad UTR / Transaction ID (12 digit) yahan bhejo")
-@bot.message_handler(func=lambda m: m.text and m.text.strip() in [str(v) for v in [50,100,200,500,1000]])
-def utr_handler(m):
-    utr = m.text.strip(); uid = m.chat.id; amt = pending_payment.pop(uid, None)
-    if not utr.isdigit() or len(utr) < 10: bot.send_message(uid, "❌ Sahi UTR do (12 digit)."); return
-    if utr in used_utrs: bot.send_message(uid, "❌ Ye UTR pehle use ho chuka hai!"); return
+        markup2 = types.InlineKeyboardMarkup()
+    markup2.add(types.InlineKeyboardButton(f"✅ Maine Pay Kar Diya - {amt} Rs", callback_data=f"pay_done:{amt}"))
+    bot.send_photo(m.chat.id, bio, caption=f"💳 {amt} Rupees Pay Kro\n\nUPI ID: {UPI_ID}\nName: {UPI_NAME}\n\n1. PhonePe / GPay se QR scan karke {amt} rupees bhejo\n2. Pay karne ke baad niche wala button dabao", reply_markup=markup2)
+@bot.callback_query_handler(func=lambda c: c.data.startswith("pay_done:"))
+def pay_done_handler(c):
+    amt = c.data.split(":")[1]
+    uid = c.chat.id
+    if c.from_user.id != uid:
+        bot.answer_callback_query(c.id, "Ye tumhara payment nahi hai!", show_alert=True)
+        return
     markup = types.InlineKeyboardMarkup()
-    markup.add(types.InlineKeyboardButton("✅ Approve", callback_data=f"pay_ok:{uid}:{amt}:{utr}"), types.InlineKeyboardButton("❌ Reject", callback_data=f"pay_no:{uid}:{utr}"))
-    used_utrs.add(utr)
-    bot.send_message(ADMIN_ID, f"💰 NEW PAYMENT REQUEST\n\nUser: {uid}\nAmount: {amt} Rs\nUTR: {utr}\n\nApprove karoge?", reply_markup=markup)
-    bot.send_message(uid, f"⏳ Request bhej diya gaya hai!\nAmount: {amt} Rs\nUTR: {utr}\nAdmin approve karte hi balance add ho jayega.")
+    markup.add(types.InlineKeyboardButton("✅ HAAN - Approve", callback_data=f"pay_ok:{uid}:{amt}:NO_UTR"), types.InlineKeyboardButton("❌ NAHI - Reject", callback_data=f"pay_no:{uid}:NO_UTR"))
+    bot.send_message(ADMIN_ID, f"💰 Naya Payment Aaya Hai\n\nUser: {uid}\nAmount: {amt} Rs\n\nKya aapko {amt} Rs mil gaya hai?\nPhonePe / GPay me check karo\n\nApprove karoge?", reply_markup=markup)
+    bot.send_message(uid, "✅ Request bhej diya gaya hai\nAdmin check karke approve karega.")
+    bot.answer_callback_query(c.id)
 @bot.message_handler(func=lambda m: str(m.from_user.id) in pending_admin)
 def pending_admin_handler(m):
     uid=str(m.from_user.id); task=pending_admin.get(uid); txt=m.text or ""
