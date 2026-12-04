@@ -222,6 +222,10 @@ def cb_handler(c):
                     
     bot.send_message(c.message.chat.id,f"✅ {game} {day} Selected\nNow send IDs")
     return
+    if data.startswith("buyday_"):
+        day = data.replace("buyday_","",1)
+        bot.send_message(c.message.chat.id, f"🎁 {day} Plan Selected\n🎮 Select a Game:", reply_markup=buy_game_kb(day))
+        return
 
     if data.startswith("buy_"):
         _,game,day=data.split("_")
