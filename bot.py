@@ -4,7 +4,11 @@ import telebot
 from telebot import types
 import io, requests
 from PIL import Image, ImageDraw
-
+app = Flask(__name__)
+@app.route('/')
+def home():
+    return "Bot is Live!"
+threading.Thread(target=lambda: app.run(host='0.0.0.0', port=int(os.environ.get("PORT", 10000))), daemon=True).start()
 BOT_TOKEN = os.environ.get("BOT_TOKEN")
 ADMIN_ID = 7189081595
 UPI_ID = "6296272384-2@axl"
