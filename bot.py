@@ -41,6 +41,20 @@ def load_data():
 
 load_data()
 bot = telebot.TeleBot(BOT_TOKEN)
+@bot.message_handler(func=lambda m: m.from_user.id in pending_add)
+def handle_add_ids_top(m):
+    uid = m.from_user.id
+    game, day = pending_add.pop(uid)
+    ids = [x.strip() for x in m.text.split("\n") if x.strip()]
+    if "CARROM" in game:
+        stock_carrom.setdefault(day, []).extend(ids)
+    else:
+        stock_8ball.setdefault(day, []).extend(ids)
+    try:
+        save_data()
+    except:
+        pass
+    bot.send_message(m.chat.id, f"✅ Added {len(ids)} keys to {game} {day}", reply_markup=main_kb())
 app = Flask(__name__)
 @app.route('/')
 def home(): return "KOUSHIK LOGO FINAL LIVE"
