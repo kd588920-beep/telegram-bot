@@ -221,7 +221,7 @@ def cb_handler(c):
 
     if data.startswith("buy_"):
         _,game,day=data.split("_")
-           stock_list=stock_carrom.get(day,[]) if "CARROM" in game else stock_8ball.get(day,[])  
+        stock_list=stock_carrom.get(day,[]) if "CARROM" in game else stock_8ball.get(day,[])  
         p,price_type=get_price(c.from_user.id,day)
         if len(stock_list)==0:
             bot.send_message(c.message.chat.id,f"❌ {game} {day} Out of Stock",reply_markup=main_kb())
