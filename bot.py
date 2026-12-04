@@ -195,6 +195,7 @@ def cb_handler(c):
         bot.send_message(c.message.chat.id,welcome_text(c.from_user.id,c.from_user.first_name),reply_markup=main_kb())
         return
     if data.startswith("addsel_"):
+         game="";day=""
         if c.from_user.id!=ADMIN_ID: return
         tmp=data.replace("addsel_","",1)
         if tmp=="GAME_CARROM":
