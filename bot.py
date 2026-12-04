@@ -346,4 +346,34 @@ def pending_admin_handler(m):
                     if "CARROM" in t: stock_carrom[d]=[]; save_data(); bot.send_message(m.chat.id,f"CARROM {d} Cleared")
                     if "BALL" in t or "8" in t: stock_8ball[d]=[]; save_data(); bot.send_message(m.chat.id,f"8BALL {d} Cleared")
         del pending_admin[uid]
-    except Exception as e: bot.send_me
+        except Exception as e: bot.send_me
+@bot.callback_query_handler(func=lambda c: c.data.startswith("pay_"))
+def payment_approval(c):
+    if c.from_user.id != ADMIN_ID:
+        return
+    try:
+        parts = c.data.split(":")
+        action = parts[0]
+        target_uid = parts[1]
+        if action == "pay_ok":
+            amt = float(parts[2])
+            utr = parts[3]
+            user_balance[target_uid] = user_balance.get(target_uid, 0) + amt
+            save_data()
+            try:
+                used_utrs.add(utr)
+                save_data()
+            except:
+                pass
+            bot.send_message(int(target_uid), f"✅ Payment Approved!\nRs.{amt} balance add hoye geche.\nEkhon Buy korte parbe.")
+            bot.edit_message_text(f"✅ APPROVED\nUser: {target_uid}\nAmount: {amt}\nUTR: {utr}", c.message.chat.id, c.message.message_id)
+        elif action == "pay_no":
+            utr = parts[2]
+            bot.send_message(int(target_uid), f"❌ Payment Rejected!\nUTR: {utr}\nAdmin reject koreche. Admin ke contact koro.")
+            bot.edit_message_text(f"❌ REJECTED\nUser: {target_uid}\nUTR: {utr}", c.message.chat.id, c.message.message_id)
+        bot.answer_callback_query(c.id)
+    except Exception as e:
+        bot.send_message(c.message.chat.id, f"Error: {e}")
+
+print("Bot Started...")
+bot.polling(none_stop=True)
