@@ -190,25 +190,8 @@ def cb_handler(c):
         except: pass
         bot.send_message(c.message.chat.id,welcome_text(c.from_user.id,c.from_user.first_name),reply_markup=main_kb())
         return
-        if data.startswith("addsel_"):
-        if c.from_user.id != ADMIN_ID:
-            bot.answer_callback_query(
-                c.id,
-                "⛔ Only Admin Can Use This Button!",
-                show_alert=True
-            )
-            return
-
-        tmp = data.replace("addsel_", "", 1)
-
-        if tmp == "GAME_CARROM":
-            bot.edit_message_text(
-                "🎯 CARROM STOCK POLL\nSelect Days:",
-                c.message.chat.id,
-                c.message.message_id,
-                reply_markup=add_stock_carrom_kb()
-            )
-            return
+    if data.startswith("addsel_"):
+        if c.from_user.id!=ADMIN_ID: return
         tmp=data.replace("addsel_","",1)
         if tmp=="GAME_CARROM":
             bot.edit_message_text("🎯 CARROM STOCK POLL\nSelect Days:", c.message.chat.id, c.message.message_id, reply_markup=add_stock_carrom_kb())
