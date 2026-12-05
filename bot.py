@@ -280,6 +280,11 @@ def cb_handler(c):
         return
 
     if data.startswith("buy_"):
+                bot.edit_message_reply_markup(
+            chat_id=c.message.chat.id,
+            message_id=c.message.message_id,
+            reply_markup=None
+                )
         _,game,day=data.split("_")
         stock_list=stock_carrom.get(day,[]) if "CARROM" in game else stock_8ball.get(day,[])  
         p,price_type=get_price(c.from_user.id,day)
