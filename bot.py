@@ -360,7 +360,7 @@ def cancel_res_btn(m):
 def balance_handler(m):
     uid=str(m.from_user.id)
     bal=user_balance.get(uid,0)
-        plan=user_plan.get(uid,"Normal")
+    plan=user_plan.get(uid,"Normal")
     ptxt="Vip" if str(plan).lower()=="vip" else "Reseller" if str(plan).lower()=="reseller" else "Normal"
     extra="\n👑 VIP Pricing Active — You get exclusive reseller rates!" if ptxt=="Vip" else ""
     bot.send_message(m.chat.id,f"💰 Your Wallet\n\n💰 Current Balance: ₹{bal}\n👑 Current Plan: {ptxt}{extra}\n\n🚀 Top up via ➕ Add Funds to purchase premium keys!",reply_markup=main_kb())
