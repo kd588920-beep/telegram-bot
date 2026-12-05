@@ -364,7 +364,7 @@ def balance_handler(m):
     uid=str(m.from_user.id)
     bal=user_balance.get(uid,0)
     plan=user_plan.get(uid,"Normal")
-    ptxt="VIP 👑 VIP/Reseller" if str(plan).lower()=="reseller" else "VIP" if str(plan).lower()=="vip" else "Normal"
+    ptxt="VIP 👑 VIP/Reseller" if str(plan).lower() in ["vip","reseller"] else "Normal"
     extra="\n👑 VIP Pricing Active - You get exclusive reseller rates!" if "Reseller" in ptxt else ""
     bot.send_message(m.chat.id,f"💰 Your Wallet\n\n💰 Current Balance: ₹{bal}\n👑 Current Plan: {ptxt}{extra}\n\n🚀 Top up via ➕ Add Funds to purchase premium keys!",reply_markup=main_kb())
 @bot.message_handler(func=lambda m: m.text and "Stock" in m.text)
