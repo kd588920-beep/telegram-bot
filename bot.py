@@ -346,7 +346,7 @@ def funds_amount_handler(m):
 @bot.callback_query_handler(func=lambda c: c.data.startswith("pay_done:"))
 def pay_done_handler(c):
     amt = c.data.split(":")[1]
-    uid = c.chat.id
+    uid = c.from_user.id
     if c.from_user.id != uid:
         bot.answer_callback_query(c.id, "Ye tumhara payment nahi hai!", show_alert=True)
         return
@@ -358,7 +358,9 @@ def pay_done_handler(c):
 @bot.message_handler(func=lambda m: str(m.from_user.id) in pending_admin)
 def pending_admin_handler(m):
     uid=str(m.from_user.id); task=pending_admin.get(uid); txt=m.text or ""
-    if any(x in txt for x in ["Add Stock","Delete Stock","Make VIP","Reseller","Cancel","Back to Main","Buy","Balance","Add Funds","/start","/admin","Stock","Add Balance","Broadcast","Set Price","Stats"]): return
+    if any(x in txt for x in ["Add Stock","Delete Stock","Make VIP","Reseller","Cancel","Back to Main","Buy","Balance","Add Funds","/start","/admin","Stock","Add Balance","Broadcast","Set Price","Stats"])
+    del pending_admin[uid]
+    return
     try:
         if task=="add_bal":
             parts=txt.split(); target=parts[0]; amt=float(parts[1]); user_balance[target]=user_balance.get(target,0)+amt; save_data(); bot.send_message(m.chat.id,f"Added Rs.{amt} to {target}")
