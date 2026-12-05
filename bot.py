@@ -296,22 +296,22 @@ def cb_handler(c):
         game,day=pending_buy[uid]; p,_=get_price(c.from_user.id,day); bal=user_balance.get(uid,0)
         stock_list=stock_carrom.get(day,[]) if "CARROM" in game else stock_8ball.get(day,[])
         if len(stock_list)==0:
-            bot.send_message(c.message.chat.id,f"❌ {game} {day} Out of Stock",reply_markup=main_kb())
+            bot.send_message(c.message.chat.id,f"❌ {game} {day} Out of Stock",reply_markup=ReplyKeyboardRemove())
             del pending_buy[uid]
             return
         if bal < p:
-            bot.send_message(c.message.chat.id,f"❌ Insufficient Balance!\n\n💰 Required: ₹{p:.2f}\n💰 Your Balance: ₹{bal:.2f}\n\n➕ Top up via ➕ Add Funds.",reply_markup=main_kb())
+            bot.send_message(c.message.chat.id,f"❌ Insufficient Balance!\n\n💰 Required: ₹{p:.2f}\n💰 Your Balance: ₹{bal:.2f}\n\n➕ Top up via ➕ Add Funds.",reply_markup=ReplyKeyboardRemove ())
             del pending_buy[uid]
             return
         key=stock_list.pop(0); user_balance[uid]=bal-p
         if "CARROM" in game: stock_carrom[day]=stock_list
         else: stock_8ball[day]=stock_list
         save_data(); del pending_buy[uid]
-        bot.send_message(c.message.chat.id,f"✅ Success!\n🔑 Key: {key}\n💰 Bal: Rs.{user_balance[uid]}",reply_markup=main_kb())
+        bot.send_message(c.message.chat.id,f"✅ Success!\n🔑 Key: {key}\n💰 Bal: Rs.{user_balance[uid]}",reply_markup=ReplyKeyboardRemove())
         return
     if data=="confirm_no":
         if uid in pending_buy: del pending_buy[uid]
-        bot.send_message(c.message.chat.id,welcome_text(c.from_user.id,c.from_user.first_name),reply_markup=main_kb())
+        bot.send_message(c.message.chat.id,welcome_text(c.from_user.id,c.from_user.first_name),reply_markup=ReplyKeyboardRemove())
         return
 
 @bot.message_handler(func=lambda m: m.text and "Add Stock" in m.text)
