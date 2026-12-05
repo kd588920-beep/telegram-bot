@@ -292,6 +292,11 @@ def cb_handler(c):
         bot.send_message(c.message.chat.id,txt,reply_markup=confirm_kb())
         return
     if data=="confirm_yes":
+    bot.edit_message_reply_markup(
+    chat_id=c.message.chat.id,
+    message_id=c.message.message_id,
+    reply_markup=None
+    )
         if uid not in pending_buy: return
         game,day=pending_buy[uid]; p,_=get_price(c.from_user.id,day); bal=user_balance.get(uid,0)
         stock_list=stock_carrom.get(day,[]) if "CARROM" in game else stock_8ball.get(day,[])
@@ -310,6 +315,11 @@ def cb_handler(c):
         bot.send_message(c.message.chat.id,f"✅ Success!\n🔑 Key: {key}\n💰 Bal: Rs.{user_balance[uid]}",reply_markup=ReplyKeyboardRemove())
         return
     if data=="confirm_no":
+        bot.edit_message_reply_markup(
+            chat_id=c.message.chat.id,
+            message_id=c.message.message_id,
+            reply_markup=None
+        )
         if uid in pending_buy: del pending_buy[uid]
         bot.send_message(c.message.chat.id,welcome_text(c.from_user.id,c.from_user.first_name),reply_markup=ReplyKeyboardRemove())
         return
