@@ -19,8 +19,8 @@ stock_8ball = {"1D":[],"3D":[],"7D":[],"15D":[],"30D":[]}
 user_balance = {}; user_country = {}; user_plan = {}
 pending_add = {}; pending_admin = {}; pending_buy = {}
 pending_funds = {}; pending_utr = {}; used_utrs = set()
-price = {"1D":60,"3D":130,"7D":180,"15D":350,"30D":570}
-vip_price = {"1D":40,"3D":80,"7D":110,"15D":210,"30D":320}
+price = {"1D":70,"3D":140,"7D":220,"15D":380,"30D":600}
+vip_price = {"1D":50,"3D":110,"7D":150,"15D":280,"30D":400}
 vip_mode_users = set()
 
 def save_data():
