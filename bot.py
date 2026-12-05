@@ -292,7 +292,7 @@ def cb_handler(c):
         bot.send_message(c.message.chat.id,txt,reply_markup=confirm_kb())
         return
     if data=="confirm_yes":
-    bot.edit_message_reply_markup(
+        bot.edit_message_reply_markup(
     chat_id=c.message.chat.id,
     message_id=c.message.message_id,
     reply_markup=None
