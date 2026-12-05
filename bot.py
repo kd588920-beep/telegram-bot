@@ -154,7 +154,7 @@ def welcome_text(uid, first_name=None):
     plan="BOSS" if s==str(ADMIN_ID) else user_plan.get(s,"Bronze")
     a="👑 Welcome to ALPHA ENGINE Bot!"
     b1=f"👤 Name: {first_name}"
-    b2=f"👑 Plan: {plan} 👑 VIP/Reseller"
+    b2=f"👑 Plan: {plan}"
     b3=f"💰 Balance: Rs.{bal:.2f}"
     b4=f"🇮🇳 Country: {country}"
     b5="🚀 Select an option below to get started:"
