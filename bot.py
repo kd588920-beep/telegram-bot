@@ -403,19 +403,13 @@ def funds_amount_handler(m):
     markup2.add(types.InlineKeyboardButton(f"✅ Maine Pay Kar Diya - {amt} Rs", callback_data=f"pay_done:{amt}"))
     markup2.add(types.InlineKeyboardButton("❌ Cancel", callback_data="cancel_funds"))
     bot.send_photo(m.chat.id, bio, caption=f"💳 {amt} Rupees Pay Kro\n\nUPI ID: {UPI_ID}\nName: {UPI_NAME}\n\n1. PhonePe / GPay se QR scan karke {amt} rupees bhejo\n2. Pay karne ke baad niche wala button dabao", reply_markup=markup2)
-@bot.callback_query_handler(func=lambda c: c.data=="cancel_funds")
-def cancel_funds_handler(c):
-    uid=str(c.from_user.id);
-    pending_funds.pop(uid,None);
-    pending_utr.pop(uid,None);
-    try:
-        bot.delete_message(c.message.chat.id, c.message.message_id)
-    except:
-        pass
-    bot.send_message(c.message.chat.id,"❌ Cancel ho gaya.", reply_markup=types.ReplyKeyboardRemove())
-    bot.send_message(c.message.chat.id,"Main Menu:", reply_markup=main_menu_markup(uid))
-@bot.callback_query_handler(func=lambda c: c.data.startswith("pay_done:"))
+@bot.callback_query_handler(func=lambda c: c.data.startswith("pay_done:") or c.data=="cancel_funds")
 def pay_done_handler(c):
+        if c.data=="cancel_funds":
+        bot.delete_message(c.message.chat.id, c.message.message_id)
+        bot.send_message(c.message.chat.id, "❌ Cancel ho gaya.", reply_markup=types.ReplyKeyboardRemove())
+        bot.send_message(c.message.chat.id, "Main Menu:", reply_markup=main_menu_markup(str(c.from_user.id)))
+        return
     amt = c.data.split(":")[1]
     uid = c.from_user.id
     if c.from_user.id != uid:
