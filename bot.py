@@ -389,7 +389,7 @@ def add_funds_cmd(m):
 @bot.message_handler(func=lambda m: str(m.from_user.id) in pending_funds and pending_funds[str(m.from_user.id)]=="amount")
 def funds_amount_handler(m):
     uid=str(m.from_user.id)
-        if m.text.strip().lower()=="cancel": pending_funds.pop(uid,None); bot.send_message(m.chat.id,"❌ Cancel ho gaya. /start likho"); return
+    if m.text.strip().lower()=="cancel": pending_funds.pop(uid,None); bot.send_message(m.chat.id,"❌ Cancel ho gaya. /start likho"); return
     try: amt=int(m.text.strip())
     except: bot.send_message(m.chat.id, "❌ Sirf number likho, jaise: 100"); return
     if amt<10: bot.send_message(m.chat.id, "❌ Minimum 10 rupees."); return
