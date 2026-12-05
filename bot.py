@@ -239,7 +239,7 @@ def cb_handler(c):
                     
     bot.send_message(c.message.chat.id,f"✅ {game} {day} Selected\nNow send IDs")
     return
-        if data == "buy":
+    if data == "buy":
         bot.send_message(c.message.chat.id, "🎁 Select Plan:", reply_markup=buyday_kb())
         return
     if data.startswith("buyday_"):
