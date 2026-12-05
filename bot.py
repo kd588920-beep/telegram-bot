@@ -211,34 +211,66 @@ def cb_handler(c):
         except: pass
         bot.send_message(c.message.chat.id,welcome_text(c.from_user.id,c.from_user.first_name),reply_markup=main_kb())
         return
+    
     if data.startswith("addsel_"):
-        if c.from_user.id!=ADMIN_ID: return
-        tmp=data.replace("addsel_","",1)
-        if tmp=="GAME_CARROM":
-            bot.edit_message_text("🎯 CARROM STOCK POLL\nSelect Days:", c.message.chat.id, c.message.message_id, reply_markup=add_stock_carrom_kb())
+        if c.from_user.id != ADMIN_ID:
+            bot.answer_callback_query(c.id, "Admin Only!")
             return
-        if tmp=="GAME_8BALL":
-            bot.edit_message_text("🎱 8BALL STOCK POLL\nSelect Days:", c.message.chat.id, c.message.message_id, reply_markup=add_stock_8ball_kb())
+
+        tmp = data.replace("addsel_", "", 1)
+
+        if tmp == "GAME_CARROM":
+            bot.edit_message_text(
+                "🎯 CARROM STOCK\nSelect Days:",
+                c.message.chat.id,
+                c.message.message_id,
+                reply_markup=add_stock_carrom_kb()
+            )
             return
-        if tmp=="BACK":
-            bot.edit_message_text("👇 Select Stock Type:", c.message.chat.id, c.message.message_id, reply_markup=add_stock_inline_kb())
+
+        if tmp == "GAME_8BALL":
+            bot.edit_message_text(
+                "🎱 8 BALL STOCK\nSelect Days:",
+                c.message.chat.id,
+                c.message.message_id,
+                reply_markup=add_stock_8ball_kb()
+            )
             return
+
+        if tmp == "BACK":
+            bot.edit_message_text(
+                "👇 Select Stock Type:",
+                c.message.chat.id,
+                c.message.message_id,
+                reply_markup=add_stock_inline_kb()
+            )
+            return
+
         if tmp.startswith("CARROM_"):
-            game="CARROM"
-            day=tmp.replace("CARROM_","",1)
+            game = "CARROM"
+            day = tmp.replace("CARROM_", "", 1)
+
         elif tmp.startswith("8BALL_"):
-            game="8BALL"
-            day=tmp.replace("8BALL_","",1)
-        elif tmp.startswith("GAME_CARROM_"):
-            game="GAME_CARROM"
-            day=tmp.replace("GAME_CARROM_","",1)
-        elif tmp.startswith("GAME_8BALL_"):
-            game="GAME_8BALL"
-            day=tmp.replace("GAME_8BALL_","",1)
-    pending_add[uid]=(game,day)
-                    
-    bot.send_message(c.message.chat.id,f"✅ {game} {day} Selected\nNow send IDs")
-    return
+            game = "8BALL"
+            day = tmp.replace("8BALL_", "", 1)
+
+        else:
+            bot.answer_callback_query(c.id, "Invalid Selection!")
+            return
+
+        if day not in ["1D", "3D", "7D", "15D", "30D"]:
+            bot.answer_callback_query(c.id, "Invalid Days!")
+            return
+
+        pending_add[uid] = (game, day)
+
+        bot.send_message(
+            c.message.chat.id,
+            f"✅ {game} {day} Selected\nNow send IDs"
+        )
+        bot.answer_callback_query(c.id)
+        return
+        
     if data == "buy":
         bot.send_message(c.message.chat.id, "🎁 Select Plan:", reply_markup=buyday_kb())
         return
