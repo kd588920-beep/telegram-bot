@@ -385,10 +385,11 @@ def buy30(m): bot.send_message(m.chat.id,"🎁 30 Days - Select Game",reply_mark
 @bot.message_handler(func=lambda m: m.text and "Add Funds" in m.text)
 def add_funds_cmd(m):
     uid=str(m.from_user.id); pending_funds[uid]="amount"
-    bot.send_message(m.chat.id, "💰 Add Funds\n\nKitna rupees add karoge? Amount likho (jaise: 100)", reply_markup=telebot.types.ReplyKeyboardRemove())
+    bot.send_message(m.chat.id, "💰 Add Funds\n\nKitna rupees add karoge? Amount likho (jaise: 100\n\nCancel karne ke liye 'Cancel' likho",reply_markup=telebot.types.ReplyKeyboardRemove())
 @bot.message_handler(func=lambda m: str(m.from_user.id) in pending_funds and pending_funds[str(m.from_user.id)]=="amount")
 def funds_amount_handler(m):
     uid=str(m.from_user.id)
+        if m.text.strip().lower()=="cancel": pending_funds.pop(uid,None); bot.send_message(m.chat.id,"❌ Cancel ho gaya. /start likho"); return
     try: amt=int(m.text.strip())
     except: bot.send_message(m.chat.id, "❌ Sirf number likho, jaise: 100"); return
     if amt<10: bot.send_message(m.chat.id, "❌ Minimum 10 rupees."); return
@@ -398,7 +399,11 @@ def funds_amount_handler(m):
     qr_img=Image.open(io.BytesIO(requests.get(qr_url).content)).convert("RGB"); new_img=Image.new("RGB",(500,500),"white"); new_img.paste(qr_img,(50,20)); draw=ImageDraw.Draw(new_img); draw.text((150,440),"SCAN TO PAY",fill="black"); bio=io.BytesIO(); bio.name="qr.png"; new_img.save(bio,"PNG"); bio.seek(0)
     markup2 = types.InlineKeyboardMarkup()
     markup2.add(types.InlineKeyboardButton(f"✅ Maine Pay Kar Diya - {amt} Rs", callback_data=f"pay_done:{amt}"))
+    markup2.add(types.InlineKeyboardButton("❌ Cancel", callback_data="cancel_funds"))
     bot.send_photo(m.chat.id, bio, caption=f"💳 {amt} Rupees Pay Kro\n\nUPI ID: {UPI_ID}\nName: {UPI_NAME}\n\n1. PhonePe / GPay se QR scan karke {amt} rupees bhejo\n2. Pay karne ke baad niche wala button dabao", reply_markup=markup2)
+@bot.callback_query_handler(func=lambda c: c.data=="cancel_funds")
+def cancel_funds_handler(c):
+    uid=str(c.from_user.id); pending_funds.pop(uid,None); pending_utr.pop(uid,None); bot.answer_callback_query(c.id,"❌ Cancel ho gaya"); bot.send_message(c.message.chat.id,"❌ Cancel ho gaya. /start likho")
 @bot.callback_query_handler(func=lambda c: c.data.startswith("pay_done:"))
 def pay_done_handler(c):
     amt = c.data.split(":")[1]
