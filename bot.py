@@ -41,22 +41,22 @@ def load_data():
 
 load_data()
 bot = telebot.TeleBot(BOT_TOKEN)
-@bot.message_handler(func=lambda m: (m.from_user.id in pending_add) or (m.chat.id in pending_add))
+@bot.message_handler(func=lambda m: m.text and (str(m.from_user.id) in pending_add or m.from_user.id in pending_add or str(m.chat.id) in pending_add or m.chat.id in pending_add))
 def handle_add_ids_top(m):
-    uid = m.from_user.id if m.from_user.id in pending_add else m.chat.id
+    uid = None
+    for k in [m.from_user.id, str(m.from_user.id), m.chat.id, str(m.chat.id)]:
+        if k in pending_add:
+            uid = k
+            break
+    if uid is None:
+        return
     game, day = pending_add.pop(uid)
     ids = [x.strip() for x in m.text.split("\n") if x.strip()]
-    clean = day.replace("D", "").strip()
     if "CARROM" in game:
-        stock_carrom.setdefault(clean, []).extend(ids)
         stock_carrom.setdefault(day, []).extend(ids)
     else:
-        stock_8ball.setdefault(clean, []).extend(ids)
         stock_8ball.setdefault(day, []).extend(ids)
-    try:
-        save_data()
-    except:
-        pass
+    save_data()
     bot.send_message(m.chat.id, f"✅ Added {len(ids)} keys to {game} {day}", reply_markup=main_kb())
 app = Flask(__name__)
 @app.route('/')
@@ -408,21 +408,5 @@ def payment_approval(c):
         bot.answer_callback_query(c.id)
     except Exception as e:
         bot.send_message(c.message.chat.id, f"Error: {e}")
-@bot.message_handler(func=lambda m: m.from_user.id in pending_add)
-def handle_add_ids(m):
-    uid = m.from_user.id
-    game, day = pending_add.pop(uid)
-    ids = [x.strip() for x in m.text.split("\n") if x.strip()]
-    if "CARROM" in game:
-        stock_carrom.setdefault(day, []).extend(ids)
-    else:
-        stock_8ball.setdefault(day, []).extend(ids)
-    try:
-        save_data()
-    except:
-        pass
-    bot.send_message(m.chat.id, f"✅ Added {len(ids)} keys to {game} {day}", reply_markup=main_kb())
-    
-
 print("Bot Started...")
 bot.polling(none_stop=True)
