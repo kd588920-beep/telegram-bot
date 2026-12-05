@@ -384,8 +384,8 @@ def add_funds_cmd(m):
 def funds_amount_handler(m):
     uid=str(m.from_user.id)
     try: amt=int(m.text.strip())
-    except: bot.send_message(m.chat.id, "❌ Sudhu number dao, jemon: 100"); return
-    if amt<10: bot.send_message(m.chat.id, "❌ Minimum 10 taka."); return
+    except: bot.send_message(m.chat.id, "❌ Sirf number likho, jaise: 100"); return
+    if amt<10: bot.send_message(m.chat.id, "❌ Minimum 10 rupees."); return
     pending_funds[uid]=amt; pending_utr[uid]=amt
     upi_link=f"upi://pay?pa={UPI_ID}&pn={UPI_NAME}&am={amt}&cu=INR"
     qr_url=f"https://api.qrserver.com/v1/create-qr-code/?size=400x400&margin=120&data={upi_link}"
@@ -449,11 +449,11 @@ def payment_approval(c):
                 save_data()
             except:
                 pass
-            bot.send_message(int(target_uid), f"✅ Payment Approved!\nRs.{amt} balance add hoye geche.\nEkhon Buy korte parbe.")
+            bot.send_message(int(target_uid), f"✅ Payment Approved!\nRs.{amt} balance add ho gaya hai.\nAb Buy kar sakte ho.")
             bot.edit_message_text(f"✅ APPROVED\nUser: {target_uid}\nAmount: {amt}\nUTR: {utr}", c.message.chat.id, c.message.message_id)
         elif action == "pay_no":
             utr = parts[2]
-            bot.send_message(int(target_uid), f"❌ Payment Rejected!\nUTR: {utr}\nAdmin reject koreche. Admin ke contact koro.")
+            bot.send_message(int(target_uid), f"❌ Payment Rejected!\nUTR: {utr}\nAdmin ne reject kar diya hai. Admin se contact karo.")
             bot.edit_message_text(f"❌ REJECTED\nUser: {target_uid}\nUTR: {utr}", c.message.chat.id, c.message.message_id)
         bot.answer_callback_query(c.id)
     except Exception as e:
