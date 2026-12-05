@@ -410,7 +410,7 @@ def cancel_funds_handler(c):
     pending_utr.pop(uid,None);
     bot.answer_callback_query(c.id,"❌ Cancel ho gaya");
     try:
-        bot.edit_message_caption("❌ Cancel ho gaya.", chat_id=c.message.chat.id, message_id=c.message.message_id)
+        bot.delete_message(c.message.chat.id, c.message.message_id)
     except:
         pass
     bot.send_message(c.message.chat.id,"❌ Cancel ho gaya.", reply_markup=types.ReplyKeyboardRemove())
