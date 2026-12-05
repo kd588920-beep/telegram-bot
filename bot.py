@@ -453,7 +453,7 @@ def payment_approval(c):
             utr = parts[2]
             markup = types.ReplyKeyboardMarkup(resize_keyboard=True).add("Buy 1 Days", "Buy 7 Days", "Buy 30 Days", "My Balance")
             bot.send_message(int(target_uid), f"❌ Payment Rejected!\nUTR: {utr}\nAdmin ne reject kar diya hai. Admin se contact karo.", reply_markup=markup)
-                    bot.edit_message_text(f"❌ REJECTED\nUser: {target_uid}\nUTR: {utr}", c.message.chat.id, c.message.message_id)
+        bot.edit_message_text(f"❌ REJECTED\nUser: {target_uid}\nUTR: {utr}", c.message.chat.id, c.message.message_id)
         bot.answer_callback_query(c.id)
     except Exception as e:
         bot.send_message(c.message.chat.id, f"Error: {e}")
