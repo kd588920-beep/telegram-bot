@@ -449,11 +449,11 @@ def payment_approval(c):
                 save_data()
             except:
                 pass
-            bot.send_message(int(target_uid), f"✅ Payment Approved!\nRs.{amt} balance add ho gaya hai.\nAb Buy kar sakte ho.")
+            bot.send_message(int(target_uid), f"✅ Payment Approved!\nRs.{amt} balance add ho gaya hai.\nAb Buy kar sakte ho.", reply_markup=main_markup)
             bot.edit_message_text(f"✅ APPROVED\nUser: {target_uid}\nAmount: {amt}\nUTR: {utr}", c.message.chat.id, c.message.message_id)
         elif action == "pay_no":
             utr = parts[2]
-            bot.send_message(int(target_uid), f"❌ Payment Rejected!\nUTR: {utr}\nAdmin ne reject kar diya hai. Admin se contact karo.")
+            bot.send_message(int(target_uid), f"❌ Payment Rejected!\nUTR: {utr}\nAdmin ne reject kar diya hai. Admin se contact karo.", reply_markup=main_markup)
             bot.edit_message_text(f"❌ REJECTED\nUser: {target_uid}\nUTR: {utr}", c.message.chat.id, c.message.message_id)
         bot.answer_callback_query(c.id)
     except Exception as e:
