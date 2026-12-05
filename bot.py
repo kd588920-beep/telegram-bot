@@ -405,7 +405,16 @@ def funds_amount_handler(m):
     bot.send_photo(m.chat.id, bio, caption=f"💳 {amt} Rupees Pay Kro\n\nUPI ID: {UPI_ID}\nName: {UPI_NAME}\n\n1. PhonePe / GPay se QR scan karke {amt} rupees bhejo\n2. Pay karne ke baad niche wala button dabao", reply_markup=markup2)
 @bot.callback_query_handler(func=lambda c: c.data=="cancel_funds")
 def cancel_funds_handler(c):
-    uid=str(c.from_user.id); pending_funds.pop(uid,None); pending_utr.pop(uid,None); bot.answer_callback_query(c.id,"❌ Cancel ho gaya"); bot.send_message(c.message.chat.id,"❌ Cancel ho gaya. /start likho")
+    uid=str(c.from_user.id);
+    pending_funds.pop(uid,None);
+    pending_utr.pop(uid,None);
+    bot.answer_callback_query(c.id,"❌ Cancel ho gaya");
+    try:
+        bot.edit_message_caption("❌ Cancel ho gaya.", chat_id=c.message.chat.id, message_id=c.message.message_id)
+    except:
+        pass
+    bot.send_message(c.message.chat.id,"❌ Cancel ho gaya.", reply_markup=types.ReplyKeyboardRemove())
+    bot.send_message(c.message.chat.id,"Main Menu:", reply_markup=main_menu_markup(uid))
 @bot.callback_query_handler(func=lambda c: c.data.startswith("pay_done:"))
 def pay_done_handler(c):
     amt = c.data.split(":")[1]
