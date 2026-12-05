@@ -312,7 +312,7 @@ def cb_handler(c):
         if "CARROM" in game: stock_carrom[day]=stock_list
         else: stock_8ball[day]=stock_list
         save_data(); del pending_buy[uid]
-        bot.send_message(c.message.chat.id,f"✅ Success!\n🔑 Key: {key}\n💰 Bal: Rs.{user_balance[uid]}",reply_markup=main_kb()
+        bot.send_message(c.message.chat.id,f"✅ Success!\n🔑 Key: {key}\n💰 Bal: Rs.{user_balance[uid]}",reply_markup=main_kb())
         return
     if data=="confirm_no":
         bot.edit_message_reply_markup(
@@ -321,7 +321,7 @@ def cb_handler(c):
             reply_markup=None
         )
         if uid in pending_buy: del pending_buy[uid]
-        bot.send_message(c.message.chat.id,welcome_text(c.from_user.id,c.from_user.first_name),reply_markup=main_kb()
+        bot.send_message(c.message.chat.id,welcome_text(c.from_user.id,c.from_user.first_name),reply_markup=main_kb())
         return
 
 @bot.message_handler(func=lambda m: m.text and "Add Stock" in m.text)
