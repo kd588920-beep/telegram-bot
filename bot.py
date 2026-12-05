@@ -390,7 +390,7 @@ def add_funds_cmd(m):
 @bot.message_handler(func=lambda m: str(m.from_user.id) in pending_funds and pending_funds[str(m.from_user.id)]=="amount")
 def funds_amount_handler(m):
     uid=str(m.from_user.id)
-        if "cancel" in m.text.strip().lower():
+    if "cancel" in m.text.strip().lower():
         pending_funds.pop(uid,None); bot.send_message(m.chat.id,"❌ Cancel ho gaya",reply_markup=telebot.types.ReplyKeyboardMarkup(resize_keyboard=True).add(telebot.types.KeyboardButton("💰 Buy 1 Days"),telebot.types.KeyboardButton("💰 Buy 3 Days")).add(telebot.types.KeyboardButton("💰 Buy 7 Days"),telebot.types.KeyboardButton("💰 Buy 15 Days")).add(telebot.types.KeyboardButton("💰 Buy 30 Days"),telebot.types.KeyboardButton("💰 Buy 90 Days")).add(telebot.types.KeyboardButton("💰 Add Funds"),telebot.types.KeyboardButton("💰 My Balance")).add(telebot.types.KeyboardButton("👥 My Referrals"))); return
     try: amt=int(m.text.strip())
     except: bot.send_message(m.chat.id, "❌ Sirf number likho, jaise: 100"); return
