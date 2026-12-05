@@ -305,7 +305,7 @@ def cb_handler(c):
             del pending_buy[uid]
             return
         if bal < p:
-            bot.send_message(c.message.chat.id,f"❌ Insufficient Balance!\n\n💰 Required: ₹{p:.2f}\n💰 Your Balance: ₹{bal:.2f}\n\n➕ Top up via ➕ Add Funds.",reply_markup=ReplyKeyboardRemove ())
+            bot.send_message(c.message.chat.id,f"❌ Insufficient Balance!\n\n💰 Required: ₹{p:.2f}\n💰 Your Balance: ₹{bal:.2f}\n\n➕ Top up via ➕ Add Funds.",reply_markup=confirm_kb ())
             del pending_buy[uid]
             return
         key=stock_list.pop(0); user_balance[uid]=bal-p
