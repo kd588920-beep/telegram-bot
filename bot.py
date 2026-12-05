@@ -408,7 +408,6 @@ def cancel_funds_handler(c):
     uid=str(c.from_user.id);
     pending_funds.pop(uid,None);
     pending_utr.pop(uid,None);
-    bot.answer_callback_query(c.id,"❌ Cancel ho gaya");
     try:
         bot.delete_message(c.message.chat.id, c.message.message_id)
     except:
