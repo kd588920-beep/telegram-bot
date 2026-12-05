@@ -444,13 +444,10 @@ def payment_approval(c):
             utr = parts[3]
             user_balance[target_uid] = user_balance.get(target_uid, 0) + amt
             save_data()
-            try:
-                used_utrs.add(utr)
-                save_data()
-            except:
-                pass
-            markup = types.ReplyKeyboardMarkup(resize_keyboard=True).add("Buy 1 Days", "Buy 7 Days", "Buy 30 Days", "My Balance")
-bot.send_message(int(target_uid), f"✅ Payment Approved!\nRs.{amt} balance add ho gaya hai.\nAb Buy kar sakte ho.", reply_markup=markup)
+        used_utrs.add(utr)
+        save_data()
+        markup = types.ReplyKeyboardMarkup(resize_keyboard=True).add("Buy 1 Days", "Buy 7 Days", "Buy 30 Days", "My Balance")
+        bot.send_message(int(target_uid), f"✅ Payment Approved!\nRs.{amt} balance add ho gaya hai.\nAb Buy kar sakte ho.", reply_markup=markup)
             bot.edit_message_text(f"✅ APPROVED\nUser: {target_uid}\nAmount: {amt}\nUTR: {utr}", c.message.chat.id, c.message.message_id)
         elif action == "pay_no":
             utr = parts[2]
