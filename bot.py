@@ -451,7 +451,7 @@ def payment_approval(c):
             bot.edit_message_text(f"✅ APPROVED\nUser: {target_uid}\nAmount: {amt}\nUTR: {utr}", c.message.chat.id, c.message.message_id)
         elif action == "pay_no":
             utr = parts[2]
-           markup = types.ReplyKeyboardMarkup(resize_keyboard=True).add("🚀 Buy 1 Days", "🚀 Buy 3 Days").add("🚀 Buy 7 Days", "🚀 Buy 15 Days").add("🚀 Buy 30 Days", "📦 Stock").add("➕ Add Funds", "💰 Balance").add("📁 Get Files")
+            markup = types.ReplyKeyboardMarkup(resize_keyboard=True).add("🚀 Buy 1 Days", "🚀 Buy 3 Days").add("🚀 Buy 7 Days", "🚀 Buy 15 Days").add("🚀 Buy 30 Days", "📦 Stock").add("➕ Add Funds", "💰 Balance").add("📁 Get Files")
             bot.send_message(int(target_uid), f"❌ Payment Rejected!\nUTR: {utr}\nAdmin ne reject kar diya hai. Admin se contact karo.", reply_markup=markup)
         bot.edit_message_text(f"❌ REJECTED\nUser: {target_uid}\nUTR: {utr}", c.message.chat.id, c.message.message_id)
         bot.answer_callback_query(c.id)
