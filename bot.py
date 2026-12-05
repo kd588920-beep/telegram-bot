@@ -440,7 +440,7 @@ def payment_approval(c):
         action = parts[0]
         target_uid = parts[1]
         if action == "pay_ok":
-        amt = float(parts[2])
+            amt = float(parts[2])
         utr = parts[3]
         user_balance[target_uid] = user_balance.get(target_uid, 0) + amt
         save_data()
