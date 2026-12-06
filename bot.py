@@ -204,6 +204,7 @@ def vip_cmd(m):
     parts = m.text.split()
     target = parts[1] if len(parts) > 1 else str(m.from_user.id)
     vip_mode_users.add(target); save_data()
+    if str(target) == str(ADMIN_ID): return
     bot.send_message(int(target), "🎉 Welcome to VIP Reseller! 👑\n🔥 Ab tumko low price me hack milega 💎\n😎 Enjoy karo!")
     bot.send_message(m.chat.id, f"✅ {target} ko VIP bana diya gya hai!")
 
