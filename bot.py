@@ -49,6 +49,7 @@ def cancel_funds_handler(c):
         pass
     try:
         bot.delete_message(c.message.chat.id, c.message.message_id)
+        bot.delete_message(c.message.chat.id, c.message.message_id - 1)
     except:
         try:
             bot.edit_message_caption("❌ Cancel ho gaya.", c.message.chat.id, c.message.message_id)
