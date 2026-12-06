@@ -197,7 +197,7 @@ def vip_cmd(m):
     target = parts[1] if len(parts) > 1 else str(m.from_user.id)
     vip_mode_users.add(target); save_data()
     bot.send_message(int(target), "🎉 Welcome to VIP Reseller! 👑\n🔥 Ab tumko low price me hack milega 💎\n😎 Enjoy karo!")
-    bot.send_message(m.chat.id, f"✅ {target} ko VIP bana diya gya!")
+    bot.send_message(m.chat.id, f"✅ {target} ko VIP bana diya gya hai!")
 
 @bot.message_handler(commands=['normal','boss'])
 def normal_cmd(m):
