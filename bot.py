@@ -98,7 +98,7 @@ def price_list_text(uid=None):
         else: p=price; medal="FREE (BOSS) 👑 - /vip e 40"
     elif user_plan.get(s,"FREE") in ["VIP","RESELLER"]: p=vip_price; medal="VIP/Reseller 👑"
     else: p=price; medal="FREE"
-    return f"🎯 CARROM\n\n👑 Medal: {medal}\n\n📋 Price List\n• 1 Days - Rs.{p['1D']}\n• 3 Days - Rs.{p['3D']}\n• 7 Days - Rs.{p['7D']}\n• 15 Days - Rs.{p['15D']}\n• 30 Days - Rs.{p['30D']\n\n🛒 Select a plan from the main menu to purchase."
+    return f"🎯 CARROM\n\n👑 Medal: {medal}\n\n📋 Price List\n• 1 Days - Rs.{p['1D']}\n• 3 Days - Rs.{p['3D']}\n• 7 Days - Rs.{p['7D']}\n• 15 Days - Rs.{p['15D']}\n• 30 Days - Rs.{p['30D']}"+ "\n\n🛒 Select a plan from the main menu to purchase."
 
 def get_stock_text():
     def fmt(d):
