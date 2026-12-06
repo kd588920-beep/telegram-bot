@@ -447,7 +447,12 @@ def pending_admin_handler(m):
     if any(x in txt for x in ["Add Stock","Delete Stock","Make VIP","Reseller","Cancel","Back to Main","Buy","Balance","Add Funds","/start","/admin","Stock","Add Balance","Broadcast","Set Price","Stats"]): pending_admin.pop(uid, None); return
     try:
         if task=="add_bal":
-            parts=txt.split(); target=parts[0]; amt=float(parts[1]); user_balance[target]=user_balance.get(target,0)+amt; save_data(); bot.send_message(m.chat.id,f"Added Rs.{amt} to {target}")
+            parts=txt.split()
+            if len(parts)==1:
+                pending_admin[uid]=f"add_bal_amt:{parts[0]}"; bot.send_message(m.chat.id,f"UserID: {parts[0]}\nAb Amount bhejo - kitna add karna hai?"); return
+            target=parts[0]; amt=float(parts[1]); user_balance[target]=user_balance.get(target,0)+amt; save_data(); bot.send_message(m.chat.id,f"Added Rs.{amt} to {target}")
+        elif task.startswith("add_bal_amt:"):
+            target=task.split(":")[1]; amt=float(txt.strip()); user_balance[target]=user_balance.get(target,0)+amt; save_data(); pending_admin.pop(uid,None); bot.send_message(m.chat.id,f"✅ Added Rs.{amt} to {target}\nNew Balance: Rs.{user_balance[target]}")
         elif task=="set_price":
             parts=txt.split(); day=parts[0].upper(); p=int(parts[1]); price[day]=p; save_data(); bot.send_message(m.chat.id,f"Price {day} = Rs.{p}")
         elif task=="broadcast":
