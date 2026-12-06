@@ -238,7 +238,7 @@ def cb_handler(c):
             except: pass
         try: bot.answer_callback_query(c.id,f"✅ {user_country[uid]}")
         except: pass
-        bot.send_message(c.message.chat.id,welcome_text(c.from_user.id,c.from_user.first_name),reply_markup=main_kb())
+        bot.send_message(c.message.chat.id,welcome_text(c.from_user.id,c.from_user.first_name),reply_markup=main_kb(uid))
         return
     
     if data.startswith("addsel_"):
