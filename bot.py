@@ -318,7 +318,7 @@ def cb_handler(c):
         stock_list=stock_carrom.get(day,[]) if "CARROM" in game else stock_8ball.get(day,[])  
         p,price_type=get_price(c.from_user.id,day)
         if len(stock_list)==0:
-            bot.send_message(c.message.chat.id,f"❌ {game} {day} Out of Stock",reply_markup=main_kb())
+            bot.send_message(c.message.chat.id,f"❌ {game} {day} Out of Stock",reply_markup=main_kb(uid))
             return
         pending_buy[uid]=(game,day)
         duration_text=day.replace("1D","1 Days").replace("3D","3 Days").replace("7D","7 Days").replace("15D","15 Days").replace("30D","30 Days")
