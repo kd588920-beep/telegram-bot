@@ -192,9 +192,12 @@ def start_cmd(m):
 
 @bot.message_handler(commands=['vip'])
 def vip_cmd(m):
-    if m.from_user.id!=ADMIN_ID: return
-    vip_mode_users.add(str(m.from_user.id))
-    bot.send_message(m.chat.id,f"🎉 Welcome to VIP Reseller! 👑\n🔥 Ab tumko low price me hack milega 💎\n😎 Enjoy karo!\n\n{price_list_text(m.from_user.id)}",reply_markup=main_kb())
+    if m.from_user.id != ADMIN_ID: return
+    parts = m.text.split()
+    target = parts[1] if len(parts) > 1 else str(m.from_user.id)
+    vip_mode_users.add(target); save_data()
+    bot.send_message(int(target), "🎉 Welcome to VIP Reseller! 👑\n🔥 Ab tumko low price me hack milega 💎\n😎 Enjoy karo!")
+    bot.send_message(m.chat.id, f"✅ {target} ke VIP banano holo!")
 
 @bot.message_handler(commands=['normal','boss'])
 def normal_cmd(m):
