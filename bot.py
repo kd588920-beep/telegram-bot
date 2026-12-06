@@ -55,16 +55,13 @@ def cancel_funds_handler(c):
         except:
             pass
     bot.send_message(c.message.chat.id, "❌ Cancel ho gaya.", reply_markup=types.ReplyKeyboardRemove())
-    try:
-    bot.send_message(c.message.chat.id, "Main Menu:", reply_markup=main_menu_markup(str(c.from_user.id)))
-except:
-    kb = types.ReplyKeyboardMarkup(resize_keyboard=True)
+      kb = types.ReplyKeyboardMarkup(resize_keyboard=True)
     kb.add("🚀 Buy 1 Days", "🚀 Buy 3 Days")
     kb.add("🚀 Buy 7 Days", "🚀 Buy 15 Days")
     kb.add("🚀 Buy 30 Days", "📦 Stock")
     kb.add("➕ Add Funds", "💰 Balance")
     kb.add("📁 Get Files")
-    bot.send_message(c.message.chat.id, "Main Menu:", reply_markup=kb)
+    bot.send_message(c.message.chat.id, "Main Menu:", reply_markup=kb)  
     
 @bot.message_handler(func=lambda m: m.text and (str(m.from_user.id) in pending_add or m.from_user.id in pending_add or str(m.chat.id) in pending_add or m.chat.id in pending_add))
 def handle_add_ids_top(m):
