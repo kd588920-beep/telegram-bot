@@ -444,6 +444,17 @@ def pay_done_handler(c):
     bot.send_message(ADMIN_ID, f"💰 Naya Payment Aaya Hai\n\nUser: {uid}\nAmount: {amt} Rs\n\nKya aapko {amt} Rs mil gaya hai?\nPhonePe / GPay me check karo\n\nApprove karoge?", reply_markup=markup)
     bot.send_message(uid, "✅ Request bhej diya gaya hai\nAdmin check karke approve karega.")
     bot.answer_callback_query(c.id)
+    @bot.message_handler(func=lambda m: m.text and m.text.startswith("/cancel"))
+def cancel_cmd(m):
+    if str(m.from_user.id) != str(ADMIN_ID): return
+    try:
+        uid=m.text.split()[1]
+        user_plan[uid]="FREE"; save_data()
+        bot.send_message(int(uid), "❌ Tumhara VIP / Reseller cancel ho gaya hai! 😔\nDobara lena ho to admin se baat karo.")
+        bot.send_message(m.chat.id, f"{uid} FREE")
+    except:
+        bot.send_message(m.chat.id, "Use: /cancel USERID")
+        
 @bot.message_handler(func=lambda m: str(m.from_user.id) in pending_admin)
 def pending_admin_handler(m):
     uid=str(m.from_user.id); task=pending_admin.get(uid); txt=m.text or ""
