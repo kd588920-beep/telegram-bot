@@ -358,7 +358,7 @@ def del_stock_btn(m):
 def add_bal_btn(m):
         if m.from_user.id==ADMIN_ID:
         bot.send_message(m.chat.id,"Enter USER ID:")
-pending_admin[str(m.from_user.id)]="add_bal";
+        pending_admin[str(m.from_user.id)]="add_bal";
 @bot.message_handler(func=lambda m: m.text and "Set Price" in m.text)
 def set_price_btn(m):
     if m.from_user.id==ADMIN_ID: pending_admin[str(m.from_user.id)]="set_price"; bot.send_message(m.chat.id,f"Current {price}")
