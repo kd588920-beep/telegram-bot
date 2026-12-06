@@ -194,7 +194,7 @@ def start_cmd(m):
 def vip_cmd(m):
     if m.from_user.id!=ADMIN_ID: return
     vip_mode_users.add(str(m.from_user.id))
-    bot.send_message(m.chat.id,f"✅ VIP MODE ON 👑\n\n{price_list_text(m.from_user.id)}",reply_markup=main_kb())
+    bot.send_message(m.chat.id,f"🎉 Welcome to VIP Reseller! 👑\n🔥 Ab tumko low price me hack milega 💎\n😎 Enjoy karo!\n\n{price_list_text(m.from_user.id)}",reply_markup=main_kb())
 
 @bot.message_handler(commands=['normal','boss'])
 def normal_cmd(m):
