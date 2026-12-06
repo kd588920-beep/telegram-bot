@@ -466,8 +466,8 @@ def pending_admin_handler(m):
             bot.send_message(m.chat.id,f"Broadcast {c}")
         elif task=="make_vip": user_plan[txt.strip()]="VIP"; save_data();
         bot.send_message(int(txt.strip()), "🎉 Welcome to VIP Reseller! 👑")
-bot.send_message(int(txt.strip()), "🔥 Ab tumko low price me hack milega 💎")
-bot.send_message(int(txt.strip()), "😎 Enjoy karo!")
+        bot.send_message(int(txt.strip()), "🔥 Ab tumko low price me hack milega 💎")
+        bot.send_message(int(txt.strip()), "😎 Enjoy karo!")
         bot.send_message(m.chat.id,f"{txt} VIP")
         elif task=="make_reseller": user_plan[txt.strip()]="RESELLER"; save_data(); bot.send_message(m.chat.id,f"{txt} RESELLER")
         elif task=="cancel_vip" or task=="cancel_reseller": user_plan[txt.strip()]="FREE"; save_data(); bot.send_message(m.chat.id,f"{txt} FREE")
