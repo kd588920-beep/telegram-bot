@@ -182,6 +182,7 @@ def welcome_text(uid, first_name=None):
 @bot.message_handler(commands=['start'])
 def start_cmd(m):
     uid=str(m.from_user.id)
+        bot.send_message(ADMIN_ID, f"Naya user bot me aaya hai!\nID: {m.from_user.id}\nUsername: @{m.from_user.username}")
     for d in [pending_add,pending_admin,pending_buy]:
         if uid in d: del d[uid]
     if uid not in user_balance: user_balance[uid]=0.0; save_data()
