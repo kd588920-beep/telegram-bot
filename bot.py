@@ -450,8 +450,6 @@ def pay_done_handler(c):
     markup = types.InlineKeyboardMarkup()
     markup.add(types.InlineKeyboardButton("✅ HAAN - Approve", callback_data=f"pay_ok:{uid}:{amt}:NO_UTR"), types.InlineKeyboardButton("❌ NAHI - Reject", callback_data=f"pay_no:{uid}:NO_UTR"))
     bot.send_message(ADMIN_ID, f"💰 Naya Payment Aaya Hai\n\nUser: {uid}\nAmount: {amt} Rs\n\nKya aapko {amt} Rs mil gaya hai?\nPhonePe / GPay me check karo\n\nApprove karoge?", reply_markup=markup)
-    bot.send_message(uid, "✅ Payment Received!\n⏳ Auto Verification chal raha hai...\n💰 1-2 minute me balance auto add ho jayega.", reply_markup=main_kb(str(uid)))
-    bot.answer_callback_query(c.id) 
 @bot.message_handler(func=lambda m: m.text and m.text.startswith("/cancel"))
 def cancel_cmd(m):
     if str(m.from_user.id) != str(ADMIN_ID): return
