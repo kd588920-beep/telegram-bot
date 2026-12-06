@@ -41,6 +41,22 @@ def load_data():
 
 load_data()
 bot = telebot.TeleBot(BOT_TOKEN)
+@bot.callback_query_handler(func=lambda c: c.data=="cancel_funds")
+def cancel_funds_handler(c):
+    try:
+        bot.answer_callback_query(c.id)
+    except:
+        pass
+    try:
+        bot.delete_message(c.message.chat.id, c.message.message_id)
+    except:
+        try:
+            bot.edit_message_caption("❌ Cancel ho gaya.", c.message.chat.id, c.message.message_id)
+        except:
+            pass
+    bot.send_message(c.message.chat.id, "❌ Cancel ho gaya.", reply_markup=types.ReplyKeyboardRemove())
+    bot.send_message(c.message.chat.id, "Main Menu:", reply_markup=main_menu_markup(str(c.from_user.id)))
+    
 @bot.message_handler(func=lambda m: m.text and (str(m.from_user.id) in pending_add or m.from_user.id in pending_add or str(m.chat.id) in pending_add or m.chat.id in pending_add))
 def handle_add_ids_top(m):
     uid = None
@@ -404,21 +420,6 @@ def funds_amount_handler(m):
     markup2.add(types.InlineKeyboardButton("❌ Cancel", callback_data="cancel_funds"))
     bot.send_message(m.chat.id, "QR aa gaya", reply_markup=types.ReplyKeyboardRemove())
     bot.send_photo(m.chat.id, bio, caption=f"💳 {amt} Rupees Pay Kro\n\nUPI ID: {UPI_ID}\nName: {UPI_NAME}\n\n1. PhonePe / GPay se QR scan karke {amt} rupees bhejo\n2. Pay karne ke baad niche wala button dabao", reply_markup=markup2)
-@bot.callback_query_handler(func=lambda c: c.data=="cancel_funds")
-def cancel_funds_handler(c):
-    try:
-        bot.answer_callback_query(c.id)
-    except:
-        pass
-    try:
-        bot.delete_message(c.message.chat.id, c.message.message_id)
-    except:
-        try:
-            bot.edit_message_caption("❌ Cancel ho gaya.", c.message.chat.id, c.message.message_id)
-        except:
-            pass
-    bot.send_message(c.message.chat.id, "❌ Cancel ho gaya.", reply_markup=types.ReplyKeyboardRemove())
-    bot.send_message(c.message.chat.id, "Main Menu:", reply_markup=main_menu_markup(str(c.from_user.id)))
 
 @bot.callback_query_handler(func=lambda c: c.data.startswith("pay_done:"))
 def pay_done_handler(c):
