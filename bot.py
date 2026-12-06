@@ -446,11 +446,11 @@ def pay_done_handler(c):
             bot.edit_message_reply_markup(c.message.chat.id, c.message.message_id, reply_markup=None)
         except:
             pass
-    bot.send_message(c.message.chat.id, "✅ Request bhej diya gaya hai", reply_markup=types.ReplyKeyboardRemove())
+    bot.send_message(c.message.chat.id, "✅ Request bhej diya gaya hai", reply_markup=main_kb(str(uid)))
     markup = types.InlineKeyboardMarkup()
     markup.add(types.InlineKeyboardButton("✅ HAAN - Approve", callback_data=f"pay_ok:{uid}:{amt}:NO_UTR"), types.InlineKeyboardButton("❌ NAHI - Reject", callback_data=f"pay_no:{uid}:NO_UTR"))
     bot.send_message(ADMIN_ID, f"💰 Naya Payment Aaya Hai\n\nUser: {uid}\nAmount: {amt} Rs\n\nKya aapko {amt} Rs mil gaya hai?\nPhonePe / GPay me check karo\n\nApprove karoge?", reply_markup=markup)
-    bot.send_message(uid, "✅ Request bhej diya gaya hai\nAdmin check karke approve karega.")
+    bot.send_message(uid, "✅ Request bhej diya gaya hai\nAdmin check karke approve .", reply_markup=main_kb(str(uid)))
     bot.answer_callback_query(c.id) 
 @bot.message_handler(func=lambda m: m.text and m.text.startswith("/cancel"))
 def cancel_cmd(m):
