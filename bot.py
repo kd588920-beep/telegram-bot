@@ -339,14 +339,14 @@ def cb_handler(c):
             del pending_buy[uid]
             return
         if bal < p:
-            bot.send_message(c.message.chat.id,f"❌ Insufficient Balance!\n\n💰 Required: ₹{p:.2f}\n💰 Your Balance: ₹{bal:.2f}\n\n➕ Top up via ➕ Add Funds.",reply_markup=main_kb())
+            bot.send_message(c.message.chat.id,f"❌ Insufficient Balance!\n\n💰 Required: ₹{p:.2f}\n💰 Your Balance: ₹{bal:.2f}\n\n➕ Top up via ➕ Add Funds.",reply_markup=main_kb(uid))
             del pending_buy[uid]
             return
         key=stock_list.pop(0); user_balance[uid]=bal-p
         if "CARROM" in game: stock_carrom[day]=stock_list
         else: stock_8ball[day]=stock_list
         save_data(); del pending_buy[uid]
-        bot.send_message(c.message.chat.id,f"✅ Success!\n🔑 Key: {key}\n💰 Bal: Rs.{user_balance[uid]}",reply_markup=main_kb())
+        bot.send_message(c.message.chat.id,f"✅ Success!\n🔑 Key: {key}\n💰 Bal: Rs.{user_balance[uid]}",reply_markup=main_kb(uid))
         return
     if data=="confirm_no":
         bot.edit_message_reply_markup(
@@ -355,7 +355,7 @@ def cb_handler(c):
             reply_markup=None
         )
         if uid in pending_buy: del pending_buy[uid]
-        bot.send_message(c.message.chat.id,welcome_text(c.from_user.id,c.from_user.first_name),reply_markup=main_kb())
+        bot.send_message(c.message.chat.id,welcome_text(c.from_user.id,c.from_user.first_name),reply_markup=main_kb(uid))
         return
 
 @bot.message_handler(func=lambda m: m.text and "Add Stock" in m.text)
