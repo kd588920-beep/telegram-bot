@@ -210,14 +210,14 @@ def vip_cmd(m):
 def normal_cmd(m):
     if m.from_user.id!=ADMIN_ID: return
     vip_mode_users.discard(str(m.from_user.id))
-    bot.send_message(m.chat.id,f"✅ NORMAL MODE ON 👤\n\n{price_list_text(m.from_user.id)}",reply_markup=main_kb())
+    bot.send_message(m.chat.id,f"✅ NORMAL MODE ON 👤\n\n{price_list_text(m.from_user.id)}",reply_markup=main_kb(str(m.from_user.id)))
 
 @bot.message_handler(commands=['price'])
-def price_cmd(m): bot.send_message(m.chat.id,price_list_text(m.from_user.id),reply_markup=main_kb())
+def price_cmd(m): bot.send_message(m.chat.id,price_list_text(m.from_user.id),reply_markup=main_kb(str(m.from_user.id)))
 
 @bot.message_handler(commands=['support','help'])
 def support_cmd(m):
-    bot.send_message(m.chat.id, "🎧 Need Help?\n\nContact our admin for support:\n👤 @koushik_098\n\n⏰ We will reply as soon as possible!", reply_markup=main_kb())
+    bot.send_message(m.chat.id, "🎧 Need Help?\n\nContact our admin for support:\n👤 @koushik_098\n\n⏰ We will reply as soon as possible!", reply_markup=main_kb(str(m.from_user.id)))
 
 @bot.message_handler(commands=['admin'])
 def admin_cmd(m):
