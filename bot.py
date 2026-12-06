@@ -464,7 +464,8 @@ def pending_admin_handler(m):
                 try: bot.send_message(int(u),txt); c+=1
                 except: pass
             bot.send_message(m.chat.id,f"Broadcast {c}")
-        elif task=="make_vip": user_plan[txt.strip()]="VIP"; save_data();
+        elif task=="make_vip":
+            user_plan[txt.strip()]="VIP"; save_data();
         bot.send_message(int(txt.strip()), "🎉 Welcome to VIP Reseller! 👑")
         bot.send_message(int(txt.strip()), "🔥 Ab tumko low price me hack milega 💎")
         bot.send_message(int(txt.strip()), "😎 Enjoy karo!")
