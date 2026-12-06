@@ -56,7 +56,7 @@ def cancel_funds_handler(c):
             pass
     bot.send_message(c.message.chat.id, "❌ Cancel ho gaya.", reply_markup=types.ReplyKeyboardRemove())
     bot.send_message(c.message.chat.id, "Main Menu:", reply_markup=types.ReplyKeyboardMarkup(keyboard=[["🚀 Buy 1 Days", "🚀 Buy 3 Days"], ["🚀 Buy 7 Days", "🚀 Buy 15 Days"], ["🚀 Buy 30 Days", "📦 Stock"], ["➕ Add Funds", "💰 Balance"], ["📁 Get Files"]]+ ([["👑 Admin Panel"]] if str(c.from_user.id)==str(ADMIN_ID) else []), resize_keyboard=True))
- @bot.message_handler(func=lambda m: m.text=="👑 Admin Panel")
+@bot.message_handler(func=lambda m: m.text=="👑 Admin Panel")
 def admin_panel(m):
     if str(m.from_user.id)!=str(ADMIN_ID):
         return
