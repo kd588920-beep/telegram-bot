@@ -418,7 +418,7 @@ def funds_amount_handler(m):
     uid=str(m.from_user.id)
     if "cancel" in m.text.strip().lower():
             pending_funds.pop(uid,None); bot.send_message(m.chat.id,"❌ Cancel ho gaya",reply_markup=main_kb(uid)); return 
-        try:
+    try:
         amt=int(m.text.strip())
     except: bot.send_message(m.chat.id, "❌ Sirf number likho, jaise: 100",reply_markup=main_kb(uid)); return
     if amt<5: bot.send_message(m.chat.id, "❌ Minimum 5 rupees.",reply_markup=main_kb(uid)); return
