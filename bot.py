@@ -429,7 +429,7 @@ def funds_amount_handler(m):
     markup2 = types.InlineKeyboardMarkup()
     markup2.add(types.InlineKeyboardButton(f"✅ Maine Pay Kar Diya - {amt} Rs", callback_data=f"pay_done:{amt}"))
     markup2.add(types.InlineKeyboardButton("❌ Cancel", callback_data="cancel_funds"))
-    bot.send_photo(m.chat.id, bio, caption=f"💳 {amt} Rupees Pay Kro\n\nUPI ID: {UPI_ID}\nName: {UPI_NAME}\n\n1. PhonePe / GPay se QR scan karke {amt} rupees bhejo\n2. Pay karne ke baad niche wala button dabao", reply_markup=markup2)
+    bot.send_photo(m.chat.id, bio, caption=f"QR aa gaya💳 {amt} Rupees Pay Kro\n\nUPI ID: {UPI_ID}\nName: {UPI_NAME}\n\n1. PhonePe / GPay se QR scan karke {amt} rupees bhejo\n2. Pay karne ke baad niche wala button dabao", reply_markup=markup2)
 
 @bot.callback_query_handler(func=lambda c: c.data.startswith("pay_done:"))
 def pay_done_handler(c):
