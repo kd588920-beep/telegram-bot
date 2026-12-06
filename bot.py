@@ -419,8 +419,8 @@ def funds_amount_handler(m):
     if "cancel" in m.text.strip().lower():
             pending_funds.pop(uid,None); bot.send_message(m.chat.id,"❌ Cancel ho gaya",reply_markup=main_kb(uid)); return 
     try: amt=int(m.text.strip())
-    except: bot.send_message(m.chat.id, "❌ Sirf number likho, jaise: 100"); return
-    if amt<10: bot.send_message(m.chat.id, "❌ Minimum 10 rupees."); return
+    except: bot.send_message(m.chat.id, "❌ Sirf number likho, jaise: 100",reply_markup=main_kb(uid); return
+    if amt<5: bot.send_message(m.chat.id, "❌ Minimum 5 rupees.",reply_markup=main_kb(uid)); return
     pending_funds[uid]=amt; pending_utr[uid]=amt
     upi_link=f"upi://pay?pa={UPI_ID}&pn={UPI_NAME}&am={amt}&cu=INR"
     qr_url=f"https://api.qrserver.com/v1/create-qr-code/?size=400x400&margin=120&data={upi_link}"
