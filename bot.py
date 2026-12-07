@@ -51,6 +51,8 @@ def load_data():
     except: pass
 
 load_data()
+try: vip_monthly_keys=json.load(open("data.json")).get("vip_monthly_keys",{})
+except: pass
 bot = telebot.TeleBot(BOT_TOKEN)
 @bot.message_handler(commands=['makevip'])
 def makevip_cmd(m):
