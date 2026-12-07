@@ -19,8 +19,8 @@ stock_8ball = {"1D":[],"3D":[],"7D":[],"15D":[],"30D":[]}
 user_balance = {}; user_country = {}; user_plan = {}
 pending_add = {}; pending_admin = {}; pending_buy = {}
 pending_funds = {}; pending_utr = {}; used_utrs = set()
-price = {"1D":70,"3D":140,"7D":220,"15D":380,"30D":600}
-vip_price = {"1D":50,"3D":110,"7D":150,"15D":280,"30D":400}
+price = {"1D":25,"3D":50,"7D":100,"15D":170,"30D":270}
+vip_price = {"1D":15,"3D":30,"7D":60,"15D":110,"30D":180}
 vip_mode_users = set()
 vip_users = set()
 vip_sales = {}
