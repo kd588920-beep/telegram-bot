@@ -49,6 +49,46 @@ def load_data():
 
 load_data()
 bot = telebot.TeleBot(BOT_TOKEN)
+@bot.message_handler(commands=['makevip'])
+def makevip_cmd(m):
+    if m.from_user.id != ADMIN_ID:
+        bot.reply_to(m, "❌ Only Admin")
+        return
+    try:
+        target = int(m.text.split()[1])
+    except:
+        bot.reply_to(m, "Use: /makevip <user_id>")
+        return
+    vip_users.add(target)
+    now = datetime.datetime.now()
+    if now.month == 12:
+        nxt = datetime.datetime(now.year + 1, 1, 1)
+    else:
+        nxt = datetime.datetime(now.year, now.month + 1, 1)
+    vip_expiry[str(target)] = nxt.timestamp()
+    vip_sales[str(target)] = 0
+    save_data()
+    bot.reply_to(m, f"✅ {target} ke VIP banano holo, cholbe porer maser 1 tarik porjonto")
+    try:
+        bot.send_message(target, "🎉 Tumi VIP Reseller hoye gecho! Maser 1 tarik theke hisab suru. 3000+ sell korle Top 3 Bonus pabe.")
+    except:
+        pass
+
+@bot.message_handler(commands=['vipleader'])
+def vipleader_cmd(m):
+    if m.from_user.id != ADMIN_ID:
+        bot.reply_to(m, "❌ Only Admin")
+        return
+    if not vip_users:
+        bot.reply_to(m, "Kono VIP nei")
+        return
+    sorted_vips = sorted(vip_users, key=lambda x: vip_sales.get(str(x), 0), reverse=True)
+    txt = "🏆 VIP LEADERBOARD - ADMIN\n\n"
+    for i, uid in enumerate(sorted_vips, 1):
+        sale = vip_sales.get(str(uid), 0)
+        status = "✅ Bonus Pabe" if sale >= 3000 else "❌ 3000 Hoyni"
+        txt += f"{i}. {uid} - {sale} Taka - {status}\n"
+    bot.reply_to(m, txt)
 @bot.callback_query_handler(func=lambda c: c.data=="cancel_funds")
 def cancel_funds_handler(c):
     try:
