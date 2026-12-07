@@ -27,6 +27,7 @@ vip_sales = {}
 vip_monthly = {}
 vip_monthly_keys = {}
 vip_month = ""
+vip_expiry = {}
 def save_data():
     try:
         with open("data.json","w",encoding="utf-8") as f:
