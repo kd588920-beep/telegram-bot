@@ -92,7 +92,7 @@ def vipleader_cmd(m):
     for i, uid in enumerate(sorted_vips, 1):
         sale = vip_monthly.get(str(uid), 0); keys = vip_monthly_keys.get(str(uid), 0)
         status = "✅ Bonus Pabe" if sale >= 3000 else "❌ 3000 Hoyni"
-        txt += f"{i}. {uid} - {sale} Taka - {status}\n"
+        txt += f"{i}. {uid} - {keys} Key - {sale} Taka - {status}\n"
     bot.reply_to(m, txt)
 @bot.message_handler(commands=['prize'])
 def prize_cmd(m):
