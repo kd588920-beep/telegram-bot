@@ -100,7 +100,7 @@ def prize_cmd(m):
     txt += "🥇 1st Hoga - 400 Rupya (PhonePe)\n"
     txt += "🥈 2nd Hoga - 300 Rupya (PhonePe)\n"
     txt += "🥉 3rd Hoga - 200 Rupya (PhonePe)\n\n"
-    txt += "📌 Shart: Mahine me 3000 Rupya se zyada sell karna hoga\n"
+    txt += "📌 Rule: Mahine me 3000 Rupya se zyada sell karna hoga\n"
     txt += "3000 se kam hoga to koi prize nahi milega\n\n"
     txt += "📊 Abhi Kiska Kya Haal Hai:\n"
     for i, v in enumerate(sorted_vips[:10]):
