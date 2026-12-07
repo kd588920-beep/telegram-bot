@@ -70,12 +70,12 @@ def makevip_cmd(m):
         nxt = datetime.datetime(now.year + 1, 1, 1)
     else:
         nxt = datetime.datetime(now.year, now.month + 1, 1)
-    vip_expiry[str(target)] = nxt.timestamp()
+    vip_expiry[str(target)] = 9999999999
     vip_sales[str(target)] = 0
     save_data()
-    bot.reply_to(m, f"✅ {target} ke VIP banano holo, cholbe porer maser 1 tarik porjonto")
+    bot.reply_to(m, f"✅ {target} ko VIP bana diya gaya, jab tak tum cancel nahi karoge tab tak rahega")
     try:
-        bot.send_message(target, "🎉 Tumi VIP Reseller hoye gecho! Maser 1 tarik theke hisab suru. 3000+ sell korle Top 3 Bonus pabe.")
+        bot.send_message(target, "🎉 Tum VIP Reseller ban gaye ho! Jab tak tum cancel nahi karoge tab tak VIP rahega. 3000+ sell karne par Top 3 Bonus milega.")
     except:
         pass
 
