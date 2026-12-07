@@ -165,8 +165,8 @@ def get_price(uid, day):
 def price_list_text(uid=None):
     s=str(uid) if uid else "0"
     if s==str(ADMIN_ID):
-        if s in vip_mode_users: p=vip_price; medal="VIP/Reseller 👑 - /normal e 60"
-        else: p=price; medal="FREE (BOSS) 👑 - /vip e 40"
+        if s in vip_mode_users: p=vip_price; medal=f"VIP/Reseller 👑 - /normal e {price['1D']}"
+        else: p=price; medal=f"FREE (BOSS) 👑 - /vip e {vip_price['1D']}"
     elif user_plan.get(s,"FREE") in ["VIP","RESELLER"]: p=vip_price; medal="VIP/Reseller 👑"
     else: p=price; medal="FREE"
     return f"🎯 CARROM\n\n👑 Medal: {medal}\n\n📋 Price List\n• 1 Days - Rs.{p['1D']}\n• 3 Days - Rs.{p['3D']}\n• 7 Days - Rs.{p['7D']}\n• 15 Days - Rs.{p['15D']}\n• 30 Days - Rs.{p['30D']}"+ "\n\n🛒 Select a plan from the main menu to purchase."
