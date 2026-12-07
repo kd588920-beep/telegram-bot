@@ -348,7 +348,10 @@ def cb_handler(c):
         if "CARROM" in game: stock_carrom[day]=stock_list
         else: stock_8ball[day]=stock_list
         save_data(); del pending_buy[uid]
-        bot.send_message(c.message.chat.id,f"✅ Success!\n🔑 Key: <code>{key}</code>\n💰 Bal: Rs. {user_balance[uid]}",parse_mode="HTML",reply_markup=main_kb(uid))
+        vip_list = globals().get("vip_users", globals().get("VIP_USERS", globals().get("vip_list", [])))
+vip_text = "👑 Vip pricing" if uid in vip_list else "Normal pricing"
+bot.send_message(c.message.chat.id,f"✅ Purchase Successful!\n🎯 Game: {game}\n⏰ Duration: {day} Days\n💰 Paid: ₹{p} ({vip_text})\n💰 Remaining Balance: ₹{user_balance[uid]}\n\n🔑 Your Key:\n<code>{key}</code>\n\n💡 Use My Purchases to view history!",parse_mode="HTML")
+bot.send_message(c.message.chat.id,"📋 Back to main menu:",reply_markup=main_kb(uid))
         return
     if data=="confirm_no":
         bot.edit_message_reply_markup(
