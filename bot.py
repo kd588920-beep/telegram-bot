@@ -33,14 +33,17 @@ def save_data():
 
 def load_data():
     global user_balance,user_country,user_plan,stock_carrom,stock_8ball,price,vip_users,vip_sales
-    try:
+        try:
         with open("data.json","r",encoding="utf-8") as f:
-    d=json.load(f)
-            user_balance=d.get("bal",{}); user_country=d.get("country",{})
-            user_plan=d.get("plan",{}); stock_carrom=d.get("carrom",stock_carrom)
-            stock_8ball=d.get("ball",stock_8ball); price=d.get("price",price)
-    vip_users=set(d.get("vip_users",[]))
-    vip_sales=d.get("vip_sales",{})
+            d=json.load(f)
+            user_balance=d.get("bal",{})
+            user_country=d.get("country",{})
+            user_plan=d.get("plan",{})
+                                                
+                                                
+            price=d.get("price",price)
+            vip_users=set(d.get("vip_users",[]))
+            vip_sales=d.get("vip_sales",{})
     except: pass
 
 load_data()
