@@ -33,7 +33,7 @@ def save_data():
     except: pass
 
 def load_data():
-    global user_balance,user_country,user_plan,stock_carrom,stock_8ball,price,vip_users,vip_sales
+    global user_balance,user_country,user_plan,stock_carrom,stock_8ball,price,vip_users,vip_sales,vip_monthly,vip_month
     try:
         with open("data.json","r",encoding="utf-8") as f:
             d=json.load(f)
@@ -45,6 +45,8 @@ def load_data():
             price=d.get("price",price)
             vip_users=set(d.get("vip_users",[]))
             vip_sales=d.get("vip_sales",{})
+            vip_monthly=d.get("vip_monthly",{})
+            vip_month=d.get("vip_month","")
     except: pass
 
 load_data()
