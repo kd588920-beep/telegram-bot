@@ -104,12 +104,7 @@ def prize_cmd(m):
     txt += "🥉 3rd Hoga - 200 Rupya (PhonePe)\n\n"
     txt += "📌 Rule: Mahine me 3000 Rupya se zyada sell karna hoga\n"
     txt += "3000 se kam hoga to koi prize nahi milega\n\n"
-    txt += "📊 Abhi Kiska Kya Haal Hai:\n"
-    for i, v in enumerate(sorted_vips[:10]):
-        sale = vip_sales.get(str(v), 0)
-        status = "✅" if sale >= 3000 else "❌"
-        txt += f"{i+1}. {v} - {sale} Rupya {status}\n"
-    my_sale = vip_sales.get(uid, 0)
+    my_sale = vip_monthly.get(str(uid), 0)
     txt += f"\n👉 Tumhara Sell: {my_sale} Rupya"
     bot.reply_to(m, txt)
 @bot.callback_query_handler(func=lambda c: c.data=="cancel_funds")
