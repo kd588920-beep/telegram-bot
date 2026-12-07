@@ -604,5 +604,8 @@ def payment_approval(c):
         bot.answer_callback_query(c.id)
     except Exception as e:
         bot.send_message(c.message.chat.id, f"Error: {e}")
+@bot.message_handler(func=lambda m: m.text == "📁 Get Files")
+def handle_get_files(m):
+    bot.copy_message(m.chat.id, "@gamingkoushikyt", 535)
 print("Bot Started...")
 bot.polling(none_stop=True)
