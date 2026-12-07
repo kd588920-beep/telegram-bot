@@ -444,7 +444,7 @@ def del_stock_btn(m):
     if m.from_user.id==ADMIN_ID: pending_admin[str(m.from_user.id)]="del_stock"; bot.send_message(m.chat.id,"Format: CARROM 1D")
 @bot.message_handler(func=lambda m: m.text and "Add Balance" in m.text)
 def add_bal_btn(m):
-        if m.from_user.id==ADMIN_ID:bot.send_message(m.chat.id,"Enter USER ID:");pending_admin[str(m.from_user.id)]="add_bal";
+    if m.from_user.id==ADMIN_ID:bot.send_message(m.chat.id,"Enter USER ID:");pending_admin[str(m.from_user.id)]="add_bal";
 @bot.message_handler(func=lambda m: m.text and "Set Price" in m.text)
 def set_price_btn(m):
     if m.from_user.id==ADMIN_ID: pending_admin[str(m.from_user.id)]="set_price"; bot.send_message(m.chat.id,f"Current {price}")
@@ -544,8 +544,8 @@ def cancel_cmd(m):
 def pending_admin_handler(m):
     uid=str(m.from_user.id); task=pending_admin.get(uid); txt=m.text or ""
 if any(x in txt for x in ["Add Stock","Delete Stock","Make VIP","Reseller","Cancel","Back to Main","Buy","Balance","Add Funds","/start","/admin","Stock","Add Balance","Broadcast","Set Price","Stats"]): pending_admin.pop(uid, None); bot.send_message(m.chat.id, "Main Menu", reply_markup=main_kb(uid)); return
-    try:
-        if task=="add_bal":
+try:
+    if task=="add_bal":
             parts=txt.split()
             if len(parts)==1:
                 pending_admin[uid]=f"add_bal_amt:{parts[0]}"; bot.send_message(m.chat.id,f"UserID: {parts[0]}\nAb Amount bhejo - kitna add karna hai?"); return
