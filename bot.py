@@ -543,7 +543,7 @@ def cancel_cmd(m):
 @bot.message_handler(func=lambda m: str(m.from_user.id) in pending_admin)
 def pending_admin_handler(m):
     uid=str(m.from_user.id); task=pending_admin.get(uid); txt=m.text or ""
-    if any(x in txt for x in ["Add Stock","Delete Stock","Make VIP","Reseller","Cancel","Back to Main","Buy","Balance","Add Funds","/start","/admin","Stock","Add Balance","Broadcast","Set Price","Stats"]): pending_admin.pop(uid, None); return
+    if any(x in txt for x in ["Add Stock","Delete Stock","Make VIP","Reseller","Cancel","Back to Main","Buy","Balance","Add Funds","/start","/admin","Stock","Add Balance","Broadcast","Set Price","Stats"]): pending_admin.pop(uid, None) bot.send_message(m.chat.id, "Main Menu", reply_markup=main_kb(uid)); return
     try:
         if task=="add_bal":
             parts=txt.split()
