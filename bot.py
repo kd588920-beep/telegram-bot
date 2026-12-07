@@ -22,6 +22,8 @@ pending_funds = {}; pending_utr = {}; used_utrs = set()
 price = {"1D":70,"3D":140,"7D":220,"15D":380,"30D":600}
 vip_price = {"1D":50,"3D":110,"7D":150,"15D":280,"30D":400}
 vip_mode_users = set()
+vip_users = set()
+vip_sales = {}
 
 def save_data():
     try:
