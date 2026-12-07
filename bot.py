@@ -89,7 +89,7 @@ def vipleader_cmd(m):
         status = "✅ Bonus Pabe" if sale >= 3000 else "❌ 3000 Hoyni"
         txt += f"{i}. {uid} - {sale} Taka - {status}\n"
     bot.reply_to(m, txt)
-    @bot.message_handler(commands=['prize'])
+@bot.message_handler(commands=['prize'])
 def prize_cmd(m):
     uid = str(m.from_user.id)
     if uid not in [str(x) for x in vip_users] and m.from_user.id != ADMIN_ID:
