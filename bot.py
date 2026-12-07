@@ -541,7 +541,7 @@ def pending_admin_handler(m):
             uid = txt.strip()
             user_plan[uid]="VIP"
             vip_users.add(int(uid))
-                        now = datetime.datetime.now()
+                now = datetime.datetime.now()
             if now.month == 12:
                 nxt = datetime.datetime(now.year + 1, 1, 1)
             else:
