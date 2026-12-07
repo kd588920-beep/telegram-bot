@@ -84,10 +84,10 @@ def vipleader_cmd(m):
     if not vip_users:
         bot.reply_to(m, "Kono VIP nei")
         return
-    sorted_vips = sorted(vip_users, key=lambda x: vip_sales.get(str(x), 0), reverse=True)
+    sorted_vips = sorted(vip_users, key=lambda x: vip_monthly.get(str(x), 0), reverse=True)
     txt = "🏆 VIP LEADERBOARD - ADMIN\n\n"
     for i, uid in enumerate(sorted_vips, 1):
-        sale = vip_sales.get(str(uid), 0)
+        sale = vip_monthly.get(str(uid), 0)
         status = "✅ Bonus Pabe" if sale >= 3000 else "❌ 3000 Hoyni"
         txt += f"{i}. {uid} - {sale} Taka - {status}\n"
     bot.reply_to(m, txt)
@@ -97,7 +97,7 @@ def prize_cmd(m):
     if uid not in [str(x) for x in vip_users] and m.from_user.id != ADMIN_ID:
         bot.reply_to(m, "❌ Sirf VIP Seller dekh sakte hai")
         return
-    sorted_vips = sorted(vip_users, key=lambda x: vip_sales.get(str(x), 0), reverse=True)
+    sorted_vips = sorted(vip_users, key=lambda x: vip_monthly.get(str(x), 0), reverse=True)
     txt = "🏆 VIP SELLER PRIZE - IS MAHINE\n\n"
     txt += "🥇 1st Hoga - 400 Rupya (PhonePe)\n"
     txt += "🥈 2nd Hoga - 300 Rupya (PhonePe)\n"
