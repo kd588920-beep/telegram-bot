@@ -607,5 +607,7 @@ def payment_approval(c):
 @bot.message_handler(func=lambda m: m.text == "📁 Get Files")
 def handle_get_files(m):
     bot.copy_message(m.chat.id, "@gamingkoushikyt", 535)
+        bot.send_message(m.chat.id, "📁 Here is your file!\nℹ️ Tap to download and install.")
+    bot.send_message(m.chat.id, "📋 Back to main menu:", reply_markup=main_kb(str(m.chat.id)))
 print("Bot Started...")
 bot.polling(none_stop=True)
