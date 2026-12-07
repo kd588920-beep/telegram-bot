@@ -46,7 +46,8 @@ def load_data():
             price=d.get("price",price)
             vip_users=set(d.get("vip_users",[]))
             vip_sales=d.get("vip_sales",{})
-            vip_monthly=d.get("vip_monthly",{})             vip_month=d.get("vip_month","")
+            vip_monthly=d.get("vip_monthly",{})
+            vip_month=d.get("vip_month","")
     except: pass
 
 load_data()
