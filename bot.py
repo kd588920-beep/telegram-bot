@@ -33,7 +33,7 @@ def save_data():
 
 def load_data():
     global user_balance,user_country,user_plan,stock_carrom,stock_8ball,price,vip_users,vip_sales
-        try:
+    try:
         with open("data.json","r",encoding="utf-8") as f:
             d=json.load(f)
             user_balance=d.get("bal",{})
