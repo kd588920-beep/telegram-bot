@@ -87,10 +87,10 @@ def vipleader_cmd(m):
     if not vip_users:
         bot.reply_to(m, "Kono VIP nei")
         return
-    sorted_vips = sorted(vip_users, key=lambda x: vip_monthly.get(str(x), 0), reverse=True)
+    sorted_vips = sorted(vip_users, key=lambda x: vip_monthly_keys.get(str(x), 0), reverse=True)
     txt = "🏆 VIP LEADERBOARD - ADMIN\n\n"
     for i, uid in enumerate(sorted_vips, 1):
-        sale = vip_monthly.get(str(uid), 0)
+        sale = vip_monthly.get(str(uid), 0); keys = vip_monthly_keys.get(str(uid), 0)
         status = "✅ Bonus Pabe" if sale >= 3000 else "❌ 3000 Hoyni"
         txt += f"{i}. {uid} - {sale} Taka - {status}\n"
     bot.reply_to(m, txt)
