@@ -541,7 +541,12 @@ def pending_admin_handler(m):
             uid = txt.strip()
             user_plan[uid]="VIP"
             vip_users.add(int(uid))
-            vip_expiry[uid] = (datetime.datetime.now() + datetime.timedelta(days=30)).timestamp()
+                        now = datetime.datetime.now()
+            if now.month == 12:
+                nxt = datetime.datetime(now.year + 1, 1, 1)
+            else:
+                nxt = datetime.datetime(now.year, now.month + 1, 1)
+            vip_expiry[uid] = nxt.timestamp()
             vip_sales[uid] = 0
             save_data()
             bot.send_message(int(uid), "🎉 Welcome to VIP Reseller! 👑 Maser 1 tarik theke hisab suru. 3000+ sell korle Top 3 Bonus pabe.")
