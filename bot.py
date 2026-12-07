@@ -100,7 +100,7 @@ def prize_cmd(m):
     if uid not in [str(x) for x in vip_users] and m.from_user.id != ADMIN_ID:
         bot.reply_to(m, "❌ Sirf VIP Seller dekh sakte hai")
         return
-    sorted_vips = sorted(vip_users, key=lambda x: vip_monthly.get(str(x), 0), reverse=True)
+    sorted_vips = sorted(vip_users, key=lambda x: vip_monthly_keys.get(str(x), 0), reverse=True)
     txt = "🏆 VIP SELLER PRIZE - IS MAHINE\n\n"
     txt += "🥇 1st Hoga - 400 Rupya (PhonePe)\n"
     txt += "🥈 2nd Hoga - 300 Rupya (PhonePe)\n"
@@ -108,7 +108,8 @@ def prize_cmd(m):
     txt += "📌 Rule: Mahine me 3000 Rupya se zyada sell karna hoga\n"
     txt += "3000 se kam hoga to koi prize nahi milega\n\n"
     my_sale = vip_monthly.get(str(uid), 0)
-    txt += f"\n👉 Tumhara Sell: {my_sale} Rupya"
+    my_keys = vip_monthly_keys.get(str(uid), 0)
+    txt += f"\n👉 Tumhara Sell: {my_keys} Key -  {my_sale} Rupya"
     bot.reply_to(m, txt)
 @bot.callback_query_handler(func=lambda c: c.data=="cancel_funds")
 def cancel_funds_handler(c):
