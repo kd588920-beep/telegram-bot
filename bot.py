@@ -348,7 +348,7 @@ def cb_handler(c):
         if "CARROM" in game: stock_carrom[day]=stock_list
         else: stock_8ball[day]=stock_list
         save_data(); del pending_buy[uid]
-        bot.send_message(c.message.chat.id,f"✅ Success!\n🔑 Key: {key}\n💰 Bal: Rs.{user_balance[uid]}",reply_markup=main_kb(uid))
+        bot.send_message(c.message.chat.id,f"✅ Success!\n🔑 Key: <code>{key}</code>\n💰 Bal: Rs. {user_balance[uid]}",parse_mode="HTML",reply_markup=main_kb(uid))
         return
     if data=="confirm_no":
         bot.edit_message_reply_markup(
