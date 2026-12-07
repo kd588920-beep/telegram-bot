@@ -245,7 +245,7 @@ def welcome_text(uid, first_name=None):
     bal=user_balance.get(s,0)
     country=user_country.get(s,"India")
     plan="BOSS" if s==str(ADMIN_ID) else user_plan.get(s,"Bronze")
-    a="👑 Welcome to SHINIGAMI ENGINE Bot!"
+    a="👑 Welcome to AIM AI ENGINE Bot!"
     b1=f"👤 Name: {first_name}"
     if plan.lower()=="vip":
         b2=f"👑 Plan: {plan} 👑 VIP/Reseller"
