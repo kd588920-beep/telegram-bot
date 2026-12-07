@@ -24,7 +24,6 @@ vip_price = {"1D":50,"3D":110,"7D":150,"15D":280,"30D":400}
 vip_mode_users = set()
 vip_users = set()
 vip_sales = {}
-vip_expiry = {}
 
 def save_data():
     try:
