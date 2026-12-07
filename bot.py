@@ -578,7 +578,7 @@ try:
                     if "CARROM" in t: stock_carrom[d]=[]; save_data(); bot.send_message(m.chat.id,f"CARROM {d} Cleared")
                     if "BALL" in t or "8" in t: stock_8ball[d]=[]; save_data(); bot.send_message(m.chat.id,f"8BALL {d} Cleared")
         pending_admin.pop(uid,None)
-    except Exception as e: bot.send_message(m.chat.id, f"Error: {e}")
+except Exception as e: bot.send_message(m.chat.id, f"Error: {e}")
 @bot.callback_query_handler(func=lambda c: c.data.startswith("pay_"))
 def payment_approval(c):
     if c.from_user.id != ADMIN_ID:
