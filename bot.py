@@ -564,11 +564,11 @@ def pending_admin_handler(m):
             uid = txt.strip()
             user_plan[uid]="VIP"
             vip_users.add(int(uid))
-            vip_expiry[uid] = (datetime.datetime.now().replace(day=1) + datetime.timedelta(days=32)).replace(day=1).timestamp()    
+            vip_expiry[uid] = 9999999999    
             vip_sales[uid] = 0
             save_data()
-            bot.send_message(int(uid), "🎉 Welcome to VIP Reseller! 👑 Maser 1 tarik theke hisab suru. 3000+ sell korle Top 3 Bonus pabe.")
-            bot.send_message(m.chat.id, f"{uid} VIP - Cholbe 30 din")
+            bot.send_message(int(uid), "🎉 Welcome to VIP Reseller! Jab tak tum cancel nahi karoge tab tak VIP rahega. 3000+ sell karne par Top 3 Bonus milega.")
+            bot.send_message(m.chat.id, f"✅ {uid} ko VIP bana diya gaya, jab tak tum cancel nahi karoge tab tak rahega")
         elif task=="make_reseller": user_plan[txt.strip()]="RESELLER"; save_data(); bot.send_message(m.chat.id,f"{txt} RESELLER")
         elif task=="cancel_vip" or task=="cancel_reseller": user_plan[txt.strip()]="FREE"; save_data(); bot.send_message(int(txt.strip()), "❌ Tumhara VIP / Reseller cancel ho gaya hai! 😔\nDobara lena ho to admin se baat karo."); bot.send_message(m.chat.id,f"{txt} FREE")
         elif task=="del_stock":
