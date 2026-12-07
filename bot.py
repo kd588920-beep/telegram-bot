@@ -24,11 +24,12 @@ vip_price = {"1D":50,"3D":110,"7D":150,"15D":280,"30D":400}
 vip_mode_users = set()
 vip_users = set()
 vip_sales = {}
-
+vip_monthly = {}
+vip_month = ""
 def save_data():
     try:
         with open("data.json","w",encoding="utf-8") as f:
-            json.dump({"bal":user_balance,"country":user_country,"plan":user_plan,"carrom":stock_carrom,"ball":stock_8ball,"price":price,"vip_users":list(vip_users),"vip_sales":vip_sales},f,ensure_ascii=False)
+            json.dump({"bal":user_balance,"country":user_country,"plan":user_plan,"carrom":stock_carrom,"ball":stock_8ball,"price":price,"vip_users":list(vip_users),"vip_sales":vip_sales,"vip_monthly":vip_monthly,"vip_month":vip_month},f,ensure_ascii=False)
     except: pass
 
 def load_data():
