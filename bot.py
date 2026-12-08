@@ -442,7 +442,7 @@ def cb_handler(c):
         key=stock_list.pop(0); user_balance[uid]=bal-p
         if "CARROM" in game: stock_carrom[day]=stock_list
         else: stock_8ball[day]=stock_list
-                _v = globals().get("vip_users", [])
+         _v = globals().get("vip_users", [])
         if uid in _v or str(uid) in [str(x) for x in _v]:
             vip_monthly[str(uid)] = vip_monthly.get(str(uid), 0) + p
             vip_monthly_keys[str(uid)] = vip_monthly_keys.get(str(uid), 0) + 1
