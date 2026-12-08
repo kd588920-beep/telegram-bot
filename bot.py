@@ -573,6 +573,10 @@ def pending_admin_handler(m):
                 except: pass
             bot.send_message(m.chat.id,f"Broadcast {c}")
         elif task=="make_vip":
+                        if int(txt.strip()) in vip_users:
+                bot.send_message(m.chat.id, "⚠️ Ye user pehle se VIP hai!")
+                pending_admin.pop(str(m.chat.id), None)
+                return
             uid = txt.strip()
             user_plan[uid]="VIP"
             vip_users.add(int(uid))
