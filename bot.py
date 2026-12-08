@@ -427,6 +427,7 @@ def cb_handler(c):
 
 
     if data=="confirm_no":
+        uid = c.from_user.id
         try:
             bot.answer_callback_query(c.id)
         except:
