@@ -573,7 +573,7 @@ def pending_admin_handler(m):
                 except: pass
             bot.send_message(m.chat.id,f"Broadcast {c}")
         elif task=="make_vip" and int(txt.strip()) in vip_users: bot.send_message(m.chat.id, "Ye pehle se VIP hai!"); pending_admin.pop(str(m.chat.id), None)
-        elif task=="make_vip": uid=txt.strip(); user_plan[uid]="VIP"; vip_users.add(int(uid)); vip_expiry[uid]=9999999999; vip_sales[uid]=0; save_data(); bot.send_message(m.chat.id, f"✅ {uid} ko VIP bana diya gaya")
+        elif task=="make_vip": uid=txt.strip(); user_plan[uid]="VIP"; vip_users.add(int(uid)); vip_expiry[uid]=9999999999; vip_sales[uid]=0; save_data(); bot.send_message(int(uid), "🎉 Welcome to VIP Reseller! Jab tak tum cancel nahi karoge tab tak VIP rahega. 3000+ sell karne par Top 3 Bonus milega."); bot.send_message(m.chat.id, f"✅ {uid} ko VIP bana diya gaya, jab tak tum cancel nahi karoge tab tak rahega")
         elif task=="make_reseller": user_plan[txt.strip()]="RESELLER"; save_data(); bot.send_message(m.chat.id,f"{txt} RESELLER")
         elif task=="cancel_vip" or task=="cancel_reseller": user_plan[txt.strip()]="FREE"; save_data(); bot.send_message(int(txt.strip()), "❌ Tumhara VIP / Reseller cancel ho gaya hai! 😔\nDobara lena ho to admin se baat karo."); bot.send_message(m.chat.id,f"{txt} FREE")
         elif task=="del_stock":
