@@ -441,8 +441,7 @@ def cb_handler(c):
         except:
             pass
         if uid in pending_buy: del pending_buy[uid]
-        bot.send_message(c.message.chat.id,welcome_text(c.from_user.id,c.from_user.first_name),reply_markup=main_kb(uid))
-        return
+        
 
 @bot.message_handler(func=lambda m: m.text and "Add Stock" in m.text)
 def add_stock_btn(m):
