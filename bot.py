@@ -304,7 +304,7 @@ def cb_handler(c):
     if data == "confirm_no":
         pending_buy.pop(uid, None)
         bot.answer_callback_query(c.id, "Cancelled!")
-        bot.edit_message_text("❌ Cancelled. Kono taka katlo na.", c.message.chat.id, c.message.message_id)
+        bot.edit_message_text("❌ Cancelled.", c.message.chat.id, c.message.message_id)
         return
     if data.startswith("country_"):
         user_country[uid]="Bangladesh" if "Bangladesh" in data else "India"
