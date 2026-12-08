@@ -84,9 +84,6 @@ def makevip_cmd(m):
         pass
 @bot.message_handler(commands=['vipbalance'])
 def vipbalance_cmd(m):
-        global total_added
-    if 'total_added' not in globals():
-        total_added = {}
     if m.from_user.id != ADMIN_ID:
         bot.reply_to(m, "❌ Only Admin")
         return
@@ -100,7 +97,7 @@ def vipbalance_cmd(m):
     for i, uid in enumerate(sorted(vip_users), 1):
         bal = user_balance.get(str(uid), 0)
         sale = vip_monthly.get(str(uid), 0)
-        add = total_added.get(str(uid), 0)
+        add = globals().get('total_added', {}).get(str(uid), 0)
         total_bal += float(bal)
         total_sale += float(sale)
         total_add += float(add)
