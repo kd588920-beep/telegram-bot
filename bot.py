@@ -442,10 +442,12 @@ def cb_handler(c):
         key=stock_list.pop(0); user_balance[uid]=bal-p
         if "CARROM" in game: stock_carrom[day]=stock_list
         else: stock_8ball[day]=stock_list
-         _v = globals().get("vip_users", [])
-        if uid in _v or str(uid) in [str(x) for x in _v]:
+        if uid in globals().get("vip_users", []) or str(uid) in [str(x) for x in globals().get("vip_users", [])]:
             vip_monthly[str(uid)] = vip_monthly.get(str(uid), 0) + p
             vip_monthly_keys[str(uid)] = vip_monthly_keys.get(str(uid), 0) + 1
+        _dk = str(uid)+"_"+day
+        _old = globals().get("vip_day_stats", {}).get(_dk, [0,0])
+        globals().setdefault("vip_day_stats", {})[_dk] = [_old[0]+1, _old[1]+p]
         save_data(); del pending_buy[uid]
     vip_list = globals().get("vip_users", globals().get("VIP_USERS", globals().get("vip_list", [])))
     vip_text = "👑 Vip pricing" if uid in vip_list else "Normal pricing"
