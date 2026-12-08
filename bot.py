@@ -65,7 +65,7 @@ def makevip_cmd(m):
     except:
         bot.reply_to(m, "Use: /makevip <user_id>")
         return
-            if target in vip_users:
+    if target in vip_users:
         bot.reply_to(m, "⚠️ Ye user pehle se VIP hai!")
         return
     vip_users.add(target)
