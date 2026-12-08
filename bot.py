@@ -98,6 +98,22 @@ def vipleader_cmd(m):
         status = "✅ Bonus Pabe" if sale >= 3000 else "❌ 3000 Hoyni"
         txt += f"{i}. {uid} - {keys} Key - {sale} Taka - {status}\n"
     bot.reply_to(m, txt)
+    @bot.message_handler(commands=['myrank'])
+def myrank_cmd(m):
+    uid = m.from_user.id
+    if uid not in vip_users and str(uid) not in vip_users:
+        bot.reply_to(m, "Tum VIP / Reseller nahi ho, isliye rank nahi dekh sakte.")
+        return
+    sorted_vips = sorted(vip_users, key=lambda x: vip_monthly_keys.get(str(x), 0), reverse=True)
+    rank = 0
+    for i, u in enumerate(sorted_vips, 1):
+        if str(u) == str(uid):
+            rank = i
+            break
+    sale = vip_monthly.get(str(uid), 0)
+    keys = vip_monthly_keys.get(str(uid), 0)
+    status = "✅ Bonus Milega" if sale >= 3000 else "❌ 3000 Nahi Hua"
+    bot.reply_to(m, f"🏆 Tumhara Rank: {rank} No.\n{keys} Key - {sale} rupees - {status}")
 @bot.message_handler(commands=['prize'])
 def prize_cmd(m):
     uid = str(m.from_user.id)
