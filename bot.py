@@ -98,7 +98,7 @@ def vipleader_cmd(m):
         status = "✅ Bonus Pabe" if sale >= 3000 else "❌ 3000 Hoyni"
         txt += f"{i}. {uid} - {keys} Key - {sale} Taka - {status}\n"
     bot.reply_to(m, txt)
-    @bot.message_handler(commands=['myrank'])
+@bot.message_handler(commands=['myrank'])
 def myrank_cmd(m):
     uid = m.from_user.id
     if uid not in vip_users and str(uid) not in vip_users:
