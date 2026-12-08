@@ -426,7 +426,7 @@ def cb_handler(c):
     return
 
 
-        if data=="confirm_no":
+    if data=="confirm_no":
         try:
             bot.answer_callback_query(c.id)
         except:
