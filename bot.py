@@ -426,12 +426,19 @@ def cb_handler(c):
     return
 
 
-    if data=="confirm_no":
-        bot.edit_message_reply_markup(
-            chat_id=c.message.chat.id,
-            message_id=c.message.message_id,
-            reply_markup=None
-        )
+        if data=="confirm_no":
+        try:
+            bot.answer_callback_query(c.id)
+        except:
+            pass
+        try:
+            bot.edit_message_reply_markup(
+                chat_id=c.message.chat.id,
+                message_id=c.message.message_id,
+                reply_markup=None
+            )
+        except:
+            pass
         if uid in pending_buy: del pending_buy[uid]
         bot.send_message(c.message.chat.id,welcome_text(c.from_user.id,c.from_user.first_name),reply_markup=main_kb(uid))
         return
