@@ -426,7 +426,7 @@ def cb_handler(c):
     return
 
 
-        if data == "confirm_no":
+    if data == "confirm_no":
         uid = str(c.from_user.id)
         pending_buy.pop(uid, None)
         try:
