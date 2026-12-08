@@ -97,7 +97,7 @@ def vipbalance_cmd(m):
     for i, uid in enumerate(sorted(vip_users), 1):
         bal = user_balance.get(str(uid), 0)
         sale = vip_monthly.get(str(uid), 0)
-        add = globals().get('total_added', {}).get(str(uid), 0)
+        add = float(bal) + float(sale)
         total_bal += float(bal)
         total_sale += float(sale)
         total_add += float(add)
