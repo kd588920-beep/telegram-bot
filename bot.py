@@ -426,21 +426,18 @@ def cb_handler(c):
     return
 
 
-    if data=="confirm_no":
+        if data == "confirm_no":
         uid = str(c.from_user.id)
+        pending_buy.pop(uid, None)
         try:
-            bot.answer_callback_query(c.id)
+            bot.answer_callback_query(c.id, "Cancelled")
         except:
             pass
         try:
-            bot.edit_message_reply_markup(
-                chat_id=c.message.chat.id,
-                message_id=c.message.message_id,
-                reply_markup=None
-            )
+            bot.edit_message_text("❌ Cancelled. Kono taka katlo na.", c.message.chat.id, c.message.message_id)
         except:
             pass
-        if uid in pending_buy: del pending_buy[uid]
+        return
         
 
 @bot.message_handler(func=lambda m: m.text and "Add Stock" in m.text)
