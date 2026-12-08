@@ -301,7 +301,7 @@ def admin_cmd(m):
 @bot.callback_query_handler(func=lambda c: not c.data.startswith("pay_"))
 def cb_handler(c):
     uid=str(c.from_user.id); data=c.data
-        if data == "confirm_no":
+    if data == "confirm_no":
         pending_buy.pop(uid, None)
         bot.answer_callback_query(c.id, "Cancelled!")
         bot.edit_message_text("❌ Cancelled. Kono taka katlo na.", c.message.chat.id, c.message.message_id)
