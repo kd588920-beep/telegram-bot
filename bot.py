@@ -82,7 +82,31 @@ def makevip_cmd(m):
         bot.send_message(target, "🎉 Tum VIP Reseller ban gaye ho! Jab tak tum cancel nahi karoge tab tak VIP rahega. 3000+ sell karne par Top 3 Bonus milega.")
     except:
         pass
-
+@bot.message_handler(commands=['vipbalance'])
+def vipbalance_cmd(m):
+        global total_added
+    if 'total_added' not in globals():
+        total_added = {}
+    if m.from_user.id != ADMIN_ID:
+        bot.reply_to(m, "❌ Only Admin")
+        return
+    if not vip_users:
+        bot.reply_to(m, "Kono VIP nei")
+        return
+    txt = "💰 VIP BALANCE - ADMIN\n\n"
+    total_bal = 0
+    total_sale = 0
+    total_add = 0
+    for i, uid in enumerate(sorted(vip_users), 1):
+        bal = user_balance.get(str(uid), 0)
+        sale = vip_monthly.get(str(uid), 0)
+        add = total_added.get(str(uid), 0)
+        total_bal += float(bal)
+        total_sale += float(sale)
+        total_add += float(add)
+        txt += f"{i}. {uid}\nAdd: {add} Rs - Sale: {sale} Rs - Bal: {bal} Rs\n\n"
+    txt += f"Total Add: {total_add} Rs\nTotal Sale: {total_sale} Rs\nTotal Bal: {total_bal} Rs"
+    bot.reply_to(m, txt)
 @bot.message_handler(commands=['vipleader'])
 def vipleader_cmd(m):
     if m.from_user.id != ADMIN_ID:
