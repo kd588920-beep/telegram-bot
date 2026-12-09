@@ -33,7 +33,7 @@ vip_monthly_keys = {}
 vip_month = ""
 vip_expiry = {}
 def save_data():
-            if mongo_db is not None: mongo_db["data"].update_one({"_id":"main"}, {"$set":{"bal":user_balance,"country":user_country,"plan":user_plan,"carrom":stock_carrom,"ball":stock_8ball,"price":price,"vip_users":list(vip_users),"vip_sales":vip_sales,"vip_monthly":vip_monthly,"vip_monthly_keys":vip_monthly_keys,"vip_month":vip_month}}, upsert=True)
+    if mongo_db is not None: mongo_db["data"].update_one({"_id":"main"}, {"$set":{"bal":user_balance,"country":user_country,"plan":user_plan,"carrom":stock_carrom,"ball":stock_8ball,"price":price,"vip_users":list(vip_users),"vip_sales":vip_sales,"vip_monthly":vip_monthly,"vip_monthly_keys":vip_monthly_keys,"vip_month":vip_month}}, upsert=True)
     try:
         with open("data.json","w",encoding="utf-8") as f:
             json.dump({"bal":user_balance,"country":user_country,"plan":user_plan,"carrom":stock_carrom,"ball":stock_8ball,"price":price,"vip_users":list(vip_users),"vip_sales":vip_sales,"vip_monthly":vip_monthly,"vip_monthly_keys":vip_monthly_keys,"vip_month":vip_month},f,ensure_ascii=False)
