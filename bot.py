@@ -4,6 +4,10 @@ import telebot
 from telebot import types
 import io, requests
 from PIL import Image, ImageDraw
+from pymongo import MongoClient
+MONGO_URI = os.environ.get("MONGO_URI")
+mongo_client = MongoClient(MONGO_URI) if MONGO_URI else None
+mongo_db = mongo_client["telegram_bot_db"] if mongo_client else None
 app = Flask(__name__)
 @app.route('/')
 def home():
@@ -29,6 +33,7 @@ vip_monthly_keys = {}
 vip_month = ""
 vip_expiry = {}
 def save_data():
+            if mongo_db is not None: mongo_db["data"].update_one({"_id":"main"}, {"$set":{"bal":user_balance,"country":user_country,"plan":user_plan,"carrom":stock_carrom,"ball":stock_8ball,"price":price,"vip_users":list(vip_users),"vip_sales":vip_sales,"vip_monthly":vip_monthly,"vip_monthly_keys":vip_monthly_keys,"vip_month":vip_month}}, upsert=True)
     try:
         with open("data.json","w",encoding="utf-8") as f:
             json.dump({"bal":user_balance,"country":user_country,"plan":user_plan,"carrom":stock_carrom,"ball":stock_8ball,"price":price,"vip_users":list(vip_users),"vip_sales":vip_sales,"vip_monthly":vip_monthly,"vip_monthly_keys":vip_monthly_keys,"vip_month":vip_month},f,ensure_ascii=False)
@@ -52,6 +57,7 @@ def load_data():
     except: pass
 
 load_data()
+if mongo_db is not None: m=mongo_db["data"].find_one({"_id":"main"}) or {}; user_balance=m.get("bal",user_balance); user_country=m.get("country",user_country); user_plan=m.get("plan",user_plan); stock_carrom=m.get("carrom",stock_carrom); stock_8ball=m.get("ball",stock_8ball); price=m.get("price",price); vip_users=set(m.get("vip_users",list(vip_users))); vip_sales=m.get("vip_sales",vip_sales); vip_monthly=m.get("vip_monthly",vip_monthly); vip_monthly_keys=m.get("vip_monthly_keys",vip_monthly_keys); vip_month=m.get("vip_month",vip_month)
 try: vip_monthly_keys=json.load(open("data.json")).get("vip_monthly_keys",{})
 except: pass
 bot = telebot.TeleBot(BOT_TOKEN)
