@@ -239,7 +239,7 @@ def main_kb(uid=None):
     m.add(types.KeyboardButton("🚀 Buy 7 Days"),types.KeyboardButton("🚀 Buy 15 Days"))
     m.add(types.KeyboardButton("🚀 Buy 30 Days"),types.KeyboardButton("📦 Stock"))
     m.add(types.KeyboardButton("➕ Add Funds"),types.KeyboardButton("💰 Balance"))
-    m.add(types.KeyboardButton("📁 Get Files"))
+    m.add(types.KeyboardButton("📁 Get Files"), types.KeyboardButton("📋 Purchase History"))
     if str(uid)==str(ADMIN_ID):
         m.add(types.KeyboardButton("👑 Admin Panel"))
     return m
