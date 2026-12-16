@@ -474,7 +474,7 @@ def cb_handler(c):
         _old = globals().get("vip_day_stats", {}).get(_dk, [0,0])
         globals().setdefault("vip_day_stats", {})[_dk] = [_old[0]+1, _old[1]+p]
         hist = globals().setdefault("purchase_history", {})
-hist.setdefault(uid, []).append({"game": game, "day": day, "price": p, "date": __import__('datetime').datetime.now().strftime("%d %b %Y")})
+        hist.setdefault(uid, []).append({"game": game, "day": day, "price": p, "date": __import__('datetime').datetime.now().strftime("%d %b %Y")})
     save_data(); del pending_buy[uid]
     vip_list = globals().get("vip_users", globals().get("VIP_USERS", globals().get("vip_list", [])))
     vip_text = "👑 Vip pricing" if uid in vip_list else "Normal pricing"
