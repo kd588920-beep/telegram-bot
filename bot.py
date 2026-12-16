@@ -32,15 +32,16 @@ vip_monthly = {}
 vip_monthly_keys = {}
 vip_month = ""
 vip_expiry = {}
+purchase_history = {}
 def save_data():
-    if mongo_db is not None: mongo_db["data"].update_one({"_id":"main"}, {"$set":{"bal":user_balance,"country":user_country,"plan":user_plan,"carrom":stock_carrom,"ball":stock_8ball,"price":price,"vip_users":list(vip_users),"vip_sales":vip_sales,"vip_monthly":vip_monthly,"vip_monthly_keys":vip_monthly_keys,"vip_month":vip_month}}, upsert=True)
+    if mongo_db is not None: mongo_db["data"].update_one({"_id":"main"}, {"$set":{"bal":user_balance,"country":user_country,"plan":user_plan,"carrom":stock_carrom,"ball":stock_8ball,"price":price,"vip_users":list(vip_users),"vip_sales":vip_sales,"vip_monthly":vip_monthly,"vip_monthly_keys":vip_monthly_keys,"vip_month":vip_month,"purchase_history":purchase_history}}, upsert=True)
     try:
         with open("data.json","w",encoding="utf-8") as f:
-            json.dump({"bal":user_balance,"country":user_country,"plan":user_plan,"carrom":stock_carrom,"ball":stock_8ball,"price":price,"vip_users":list(vip_users),"vip_sales":vip_sales,"vip_monthly":vip_monthly,"vip_monthly_keys":vip_monthly_keys,"vip_month":vip_month},f,ensure_ascii=False)
+            json.dump({"bal":user_balance,"country":user_country,"plan":user_plan,"carrom":stock_carrom,"ball":stock_8ball,"price":price,"vip_users":list(vip_users),"vip_sales":vip_sales,"vip_monthly":vip_monthly,"vip_monthly_keys":vip_monthly_keys,"vip_month":vip_month,"purchase_history":purchase_history},f,ensure_ascii=False)
     except: pass
 
 def load_data():
-    global user_balance,user_country,user_plan,stock_carrom,stock_8ball,price,vip_users,vip_sales,vip_monthly,vip_monthly_keys,vip_month
+    global user_balance,user_country,user_plan,stock_carrom,stock_8ball,price,vip_users,vip_sales,vip_monthly,vip_monthly_keys,vip_month,purchase_history
     try:
         with open("data.json","r",encoding="utf-8") as f:
             d=json.load(f)
@@ -58,6 +59,7 @@ def load_data():
 
 load_data()
 if mongo_db is not None: m=mongo_db["data"].find_one({"_id":"main"}) or {}; user_balance=m.get("bal",user_balance); user_country=m.get("country",user_country); user_plan=m.get("plan",user_plan); stock_carrom=m.get("carrom",stock_carrom); stock_8ball=m.get("ball",stock_8ball); price=m.get("price",price); vip_users=set(m.get("vip_users",list(vip_users))); vip_sales=m.get("vip_sales",vip_sales); vip_monthly=m.get("vip_monthly",vip_monthly); vip_monthly_keys=m.get("vip_monthly_keys",vip_monthly_keys); vip_month=m.get("vip_month",vip_month)
+;purchase_history=m.get("purchase_history",purchase_history)
 try: vip_monthly_keys=json.load(open("data.json")).get("vip_monthly_keys",{})
 except: pass
 bot = telebot.TeleBot(BOT_TOKEN)
