@@ -292,7 +292,7 @@ def welcome_text(uid, first_name=None):
     bal=user_balance.get(s,0)
     country=user_country.get(s,"India")
     plan="BOSS" if s==str(ADMIN_ID) else user_plan.get(s,"Bronze")
-    a="🟪 Welcome to Koushik Gaming Purchase Bot!"
+    a="🟪 Welcome to Koushik Gaming\n Purchase Bot!"
     b1=f"🪪 Name: {first_name}"
     b_id=f"📌 Chat ID: {s}"
     b2=f"🥉 Plan: {plan}"
