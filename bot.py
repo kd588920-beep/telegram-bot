@@ -59,7 +59,7 @@ def load_data():
 
 load_data()
 if mongo_db is not None: m=mongo_db["data"].find_one({"_id":"main"}) or {}; user_balance=m.get("bal",user_balance); user_country=m.get("country",user_country); user_plan=m.get("plan",user_plan); stock_carrom=m.get("carrom",stock_carrom); stock_8ball=m.get("ball",stock_8ball); price=m.get("price",price); vip_users=set(m.get("vip_users",list(vip_users))); vip_sales=m.get("vip_sales",vip_sales); vip_monthly=m.get("vip_monthly",vip_monthly); vip_monthly_keys=m.get("vip_monthly_keys",vip_monthly_keys); vip_month=m.get("vip_month",vip_month)
-;purchase_history=m.get("purchase_history",purchase_history)
+purchase_history=m.get("purchase_history",purchase_history)
 try: vip_monthly_keys=json.load(open("data.json")).get("vip_monthly_keys",{})
 except: pass
 bot = telebot.TeleBot(BOT_TOKEN)
