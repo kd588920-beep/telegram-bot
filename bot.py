@@ -664,4 +664,13 @@ def handle_get_files(m):
     bot.send_message(m.chat.id, "📁 Here is your file!\nℹ️ Tap to download and install.")
     bot.send_message(m.chat.id, "📋 Back to main menu:", reply_markup=main_kb(str(m.chat.id)))
 print("Bot Started...")
+@bot.message_handler(func=lambda m: m.text == "🧾 Purchase History")
+def handle_purchase_history(m):
+    uid = str(m.chat.id)
+    plan = user_plan.get(uid, "FREE")
+    if plan == "FREE":
+        txt = "🧾 Purchase History\n\n❌ Tomar kono purchase nei."
+    else:
+        txt = f"🧾 Purchase History\n\n✅ Tomar Plan: {plan}\n🪪 Chat ID: {uid}"
+    bot.send_message(m.chat.id, txt, reply_markup=main_kb(uid))
 bot.polling(none_stop=True)
