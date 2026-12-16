@@ -292,16 +292,14 @@ def welcome_text(uid, first_name=None):
     bal=user_balance.get(s,0)
     country=user_country.get(s,"India")
     plan="BOSS" if s==str(ADMIN_ID) else user_plan.get(s,"Bronze")
-    a="👑 Welcome to AIM AI ENGINE Bot!"
-    b1=f"👤 Name: {first_name}"
-    if plan.lower()=="vip":
-        b2=f"👑 Plan: {plan} 👑 VIP/Reseller"
-    else:
-        b2=f"👑 Plan: {plan}"
-    b3=f"💰 Balance: Rs.{bal:.2f}"
+    a="🟪 Welcome to Koushik Gaming Purchase Bot!"
+    b1=f"🪪 Name: {first_name}"
+    b_id=f"📌 Chat ID: {s}"
+    b2=f"🥉 Plan: {plan}"
+    b3=f"💰 Balance: ₹{bal:.2f}"
     b4=f"🇮🇳 Country: {country}"
-    b5="🚀 Select an option below to get started:"
-    return chr(10).join(["",a,"",b1,b2,b3,b4,"",b5,""])
+    b5="🔥 Select an option below to get started:"
+    return chr(10).join(["",a,"",b1,b_id,b2,b3,b4,"",b5,""])
 
 @bot.message_handler(commands=['start'])
 def start_cmd(m):
