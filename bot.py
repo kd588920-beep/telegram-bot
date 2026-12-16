@@ -669,8 +669,8 @@ def handle_purchase_history(m):
     uid = str(m.chat.id)
     plan = user_plan.get(uid, "FREE")
     if plan == "FREE":
-        txt = "🧾 Purchase History\n\n❌ Tomar kono purchase nei."
+        txt = "🧾 Purchase History\n\n❌ you have no purchases yet."
     else:
-        txt = f"🧾 Purchase History\n\n✅ Tomar Plan: {plan}\n🪪 Chat ID: {uid}"
+        txt = f"🧾 Purchase History\n\n✅ Your Plan: {plan}\n🪪 Chat ID: {uid}"
     bot.send_message(m.chat.id, txt, reply_markup=main_kb(uid))
 bot.polling(none_stop=True)
