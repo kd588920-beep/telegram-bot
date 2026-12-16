@@ -473,7 +473,9 @@ def cb_handler(c):
         _dk = str(uid)+"_"+day
         _old = globals().get("vip_day_stats", {}).get(_dk, [0,0])
         globals().setdefault("vip_day_stats", {})[_dk] = [_old[0]+1, _old[1]+p]
-        save_data(); del pending_buy[uid]
+        hist = globals().setdefault("purchase_history", {})
+hist.setdefault(uid, []).append({"game": game, "day": day, "price": p, "date": __import__('datetime').datetime.now().strftime("%d %b %Y")})
+save_data(); del pending_buy[uid]
     vip_list = globals().get("vip_users", globals().get("VIP_USERS", globals().get("vip_list", [])))
     vip_text = "👑 Vip pricing" if uid in vip_list else "Normal pricing"
     bot.send_message(c.message.chat.id,f"✅ Purchase Successful!\n\n🎯 Game: {game}\n⏰ Duration: {day.replace('D',' Days')} \n💰 Paid: ₹{p} ({vip_text})\n💰 Remaining Balance: ₹{user_balance[uid]}\n\n🔑 Your Key:\n<code>{key}</code>\n\n💡 Use My Purchases to view history!",parse_mode="HTML")
@@ -667,10 +669,12 @@ print("Bot Started...")
 @bot.message_handler(func=lambda m: m.text == "📋 Purchase History")
 def handle_purchase_history(m):
     uid = str(m.chat.id)
-    plan = user_plan.get(uid, "FREE")
-    if plan == "FREE":
-        txt = "🧾 Purchase History\n\n❌ you have no purchases yet."
+    hist = globals().get("purchase_history", {}).get(uid, [])
+    if not hist:
+        txt = "📋 Purchase History\n\n❌ you have no purchases yet."
     else:
-        txt = f"🧾 Purchase History\n\n✅ Your Plan: {plan}\n🪪 Chat ID: {uid}"
+        txt = f"📋 Purchase History\n\nTotal Keys: {len(hist)}\n\n"
+        for i, h in enumerate(hist, 1):
+            txt += f"{i}. {h.get('game','?')} - {h.get('day','?')} - {h.get('price','?')} Rs\n   📅 {h.get('date','')}\n"
     bot.send_message(m.chat.id, txt, reply_markup=main_kb(uid))
 bot.polling(none_stop=True)
