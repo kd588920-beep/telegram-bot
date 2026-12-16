@@ -475,7 +475,7 @@ def cb_handler(c):
         globals().setdefault("vip_day_stats", {})[_dk] = [_old[0]+1, _old[1]+p]
         hist = globals().setdefault("purchase_history", {})
 hist.setdefault(uid, []).append({"game": game, "day": day, "price": p, "date": __import__('datetime').datetime.now().strftime("%d %b %Y")})
-save_data(); del pending_buy[uid]
+    save_data(); del pending_buy[uid]
     vip_list = globals().get("vip_users", globals().get("VIP_USERS", globals().get("vip_list", [])))
     vip_text = "👑 Vip pricing" if uid in vip_list else "Normal pricing"
     bot.send_message(c.message.chat.id,f"✅ Purchase Successful!\n\n🎯 Game: {game}\n⏰ Duration: {day.replace('D',' Days')} \n💰 Paid: ₹{p} ({vip_text})\n💰 Remaining Balance: ₹{user_balance[uid]}\n\n🔑 Your Key:\n<code>{key}</code>\n\n💡 Use My Purchases to view history!",parse_mode="HTML")
