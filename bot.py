@@ -66,6 +66,10 @@ bot = telebot.TeleBot(BOT_TOKEN)
 @bot.message_handler(func=lambda m: m.text == "❌ Cancel")
 def cancel_top(m):
     bot.send_message(m.chat.id, "❌ Cancel ho gaya.\n\n🏠 Main Menu:", reply_markup=types.ReplyKeyboardMarkup(keyboard=[[types.KeyboardButton("🚀 Buy Plan")], [types.KeyboardButton("📦 Stock"), types.KeyboardButton("➕ Add Funds")], [types.KeyboardButton("💰 Balance"), types.KeyboardButton("📁 Get Files")], [types.KeyboardButton("🧾 Purchase History")]], resize_keyboard=True))
+@bot.callback_query_handler(func=lambda c: c.data and "cancel" in c.data.lower())
+def cancel_qr(c):
+    bot.answer_callback_query(c.id)
+    bot.send_message(c.message.chat.id, "❌ Cancel ho gaya.\n\n🏠 Main Menu:", reply_markup=types.ReplyKeyboardMarkup(keyboard=[[types.KeyboardButton("🚀 Buy Plan")], [types.KeyboardButton("📦 Stock"), types.KeyboardButton("➕ Add Funds")], [types.KeyboardButton("💰 Balance"), types.KeyboardButton("📁 Get Files")], [types.KeyboardButton("🧾 Purchase History")]], resize_keyboard=True))
     return
 @bot.message_handler(commands=['makevip'])
 def makevip_cmd(m):
