@@ -171,15 +171,7 @@ def cancel_funds_handler(c):
         bot.delete_message(c.message.chat.id, c.message.message_id - 1)
     except:
         pass
-    markup = types.ReplyKeyboardMarkup(resize_keyboard=True)
-markup.add(types.KeyboardButton("🚀 Buy 1 Days"), types.KeyboardButton("🚀 Buy 3 Days"))
-markup.add(types.KeyboardButton("🚀 Buy 7 Days"), types.KeyboardButton("🚀 Buy 15 Days"))
-markup.add(types.KeyboardButton("🚀 Buy 30 Days"), types.KeyboardButton("📦 Stock"))
-markup.add(types.KeyboardButton("➕ Add Funds"), types.KeyboardButton("💰 Balance"))
-markup.add(types.KeyboardButton("📁 Get Files"), types.KeyboardButton("📋 Purchase History"))
-if c.from_user.id == 7189081595:
-    markup.add(types.KeyboardButton("👑 Admin Panel"))
-bot.send_message(c.message.chat.id, "Cancel ho gaya. Main Menu:", reply_markup=markup)
+    bot.send_message(c.message.chat.id, "Cancel ho gaya. Main Menu:")
 @bot.message_handler(func=lambda m: m.text=="👑 Admin Panel")
 def admin_panel(m):
     if str(m.from_user.id)!=str(ADMIN_ID):
