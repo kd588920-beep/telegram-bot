@@ -178,7 +178,7 @@ def cancel_funds_handler(c):
     markup.row("➕ Add Funds", "💰 Balance")
     markup.row("📁 Get Files", "📋 Purchase History")
     if str(c.from_user.id) == "7189081595": markup.row("👑 Admin Panel")
-    bot.send_message(c.message.chat.id,  "❌ Cancel ho gaya.\n\n🏠 Main Menu 👇"reply_markup=markup)
+    bot.send_message(c.message.chat.id,  "❌ Cancel ho gaya.\n\n🏠 Main Menu 👇",reply_markup=markup)
 @bot.message_handler(func=lambda m: m.text=="👑 Admin Panel")
 def admin_panel(m):
     if str(m.from_user.id)!=str(ADMIN_ID):
