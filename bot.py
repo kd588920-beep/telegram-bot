@@ -171,7 +171,7 @@ def cancel_funds_handler(c):
         bot.delete_message(c.message.chat.id, c.message.message_id - 1)
     except:
         pass
-    bot.send_message(c.message.chat.id, "❌ Cancel ho gaya.\n\n🏠 Main Menu:) 
+    bot.send_message(c.message.chat.id, "Cancel ho gaya. Main Menu:")
 @bot.message_handler(func=lambda m: m.text=="👑 Admin Panel")
 def admin_panel(m):
     if str(m.from_user.id)!=str(ADMIN_ID):
