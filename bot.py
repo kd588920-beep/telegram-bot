@@ -175,7 +175,7 @@ def cancel_funds_handler(c):
         except:
             pass
     bot.send_message(c.message.chat.id, "❌ Cancel ho gaya.", reply_markup=types.ReplyKeyboardRemove())
-        bot.send_message(c.message.chat.id, "Main Menu:", reply_markup=types.ReplyKeyboardMarkup(keyboard=[[types.KeyboardButton("🚀 Buy 1 Days"), types.KeyboardButton("🚀 Buy 3 Days")], [types.KeyboardButton("🚀 Buy 7 Days"), types.KeyboardButton("🚀 Buy 15 Days")], [types.KeyboardButton("🚀 Buy 30 Days"), types.KeyboardButton("📦 Stock")], [types.KeyboardButton("➕ Add Funds"), types.KeyboardButton("💰 Balance")], [types.KeyboardButton("📁 Get Files")]], resize_keyboard=True))
+    bot.send_message(c.message.chat.id, "Main Menu:", reply_markup=types.ReplyKeyboardMarkup(keyboard=[[types.KeyboardButton("🚀 Buy 1 Days"), types.KeyboardButton("🚀 Buy 3 Days")], [types.KeyboardButton("🚀 Buy 7 Days"), types.KeyboardButton("🚀 Buy 15 Days")], [types.KeyboardButton("🚀 Buy 30 Days"), types.KeyboardButton("📦 Stock")], [types.KeyboardButton("➕ Add Funds"), types.KeyboardButton("💰 Balance")], [types.KeyboardButton("📁 Get Files")]], resize_keyboard=True))
 @bot.message_handler(func=lambda m: m.text=="👑 Admin Panel")
 def admin_panel(m):
     if str(m.from_user.id)!=str(ADMIN_ID):
