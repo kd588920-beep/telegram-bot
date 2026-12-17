@@ -170,11 +170,8 @@ def cancel_funds_handler(c):
         bot.delete_message(c.message.chat.id, c.message.message_id)
         bot.delete_message(c.message.chat.id, c.message.message_id - 1)
     except:
-        try:
-            bot.edit_message_caption("❌ Cancel ho gaya.", c.message.chat.id, c.message.message_id)
-        except:
-            pass
-        bot.send_message(c.message.chat.id, "❌ Cancel ho gaya.\n\n🏠 Main Menu:", reply_markup=types.ReplyKeyboardMarkup(keyboard=[[types.KeyboardButton("🚀 Buy Plan"), types.KeyboardButton("📦 Stock")], [types.KeyboardButton("➕ Add Funds"), types.KeyboardButton("💰 Balance")], [types.KeyboardButton("📁 Get Files")], [types.KeyboardButton("🧾 Purchase History")], [types.KeyboardButton("👑 Admin Panel")]], resize_keyboard=True))
+        pass
+    bot.send_message(c.message.chat.id, "❌ Cancel ho gaya.\n\n🏠 Main Menu:", reply_markup=types.ReplyKeyboardMarkup(keyboard=[[types.KeyboardButton("🚀 Buy Plan"), types.KeyboardButton("📦 Stock")], [types.KeyboardButton("➕ Add Funds"), types.KeyboardButton("💰 Balance")], [types.KeyboardButton("📁 Get Files")], [types.KeyboardButton("🧾 Purchase History")], [types.KeyboardButton("👑 Admin Panel")]], resize_keyboard=True))
 @bot.message_handler(func=lambda m: m.text=="👑 Admin Panel")
 def admin_panel(m):
     if str(m.from_user.id)!=str(ADMIN_ID):
